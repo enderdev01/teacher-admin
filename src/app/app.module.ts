@@ -23,6 +23,7 @@ import { AddExistingStudentModalComponent } from './modules/modals/add-existing-
 import { AddNewStudentModalComponent } from './modules/modals/add-new-student-modal/add-new-student-modal.component';
 import { AddedStudentModalComponent } from './modules/modals/added-student-modal/added-student-modal.component';
 import { EditTeacherModalComponent } from './modules/modals/edit-teacher-modal/edit-teacher-modal.component';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -53,7 +54,7 @@ import { EditTeacherModalComponent } from './modules/modals/edit-teacher-modal/e
     BrowserAnimationsModule,
     SharedModule,
     MatTabsModule,
-  
+    HttpClientModule,
     MatDialogModule,
   ],
   providers: [],
