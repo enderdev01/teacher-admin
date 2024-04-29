@@ -5,10 +5,10 @@
   flex-direction: column;
   background-color: transparent;
   justify-content: center;
-  background-image: url("../../../assets/img/solecitos.png"); /* Corrige esta ruta según la estructura de tu proyecto */
+  background-image: url("../../../../../assets/img/solecitos.png");
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat; 
+  background-repeat: no-repeat;
 }
 
 .main {
@@ -20,7 +20,7 @@
   height: 100vh;
 
   .title {
-    width: 100%; /* Asegura que el título ocupe todo el ancho */
+    width: 100%;
     display: flex;
     color: #545fdf;
     justify-content: center;
@@ -67,18 +67,22 @@
         color: white;
         border: 2px solid black;
         border-radius: 10px;
+        margin-top: 10px;
+        margin-bottom: -10px;
         cursor: pointer;
+        transition: all 0.3s ease-in-out;
       }
       .signup-button {
         padding: 10px;
         background: #dddff4;
         border: 2px solid black;
-        border-radius: 10px;
         cursor: pointer;
+        transition: all 0.3s ease-in-out;
       }
       .login-button:hover,
       .signup-button:hover {
-        background: #f7f7f7;
+        background: #fff;
+        color: #000;
       }
       .separator {
         text-align: center;
@@ -97,5 +101,5 @@
 }
 .transparent-modal {
   border-radius: 10px !important;
-  background: transparent !important; /* Esto asegura que el fondo sea transparente */
+  background: transparent !important;
 }

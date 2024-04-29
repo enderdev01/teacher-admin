@@ -6,16 +6,13 @@ import { Observable, map } from 'rxjs';
   providedIn: 'root',
 })
 export class ApiService {
-  private urlApi = 'https://backend-loritos.onrender.com/dashboard';
-  private urlApiTeacher = 'https://backend-loritos.onrender.com';
+  private urlApi =
+    'http://test-loritosworlddash.us-east-2.elasticbeanstalk.com/dashboard';
+  // private urlApi = 'https://backend-loritos.onrender.com/dashboard';
 
   constructor(private http: HttpClient) {}
 
   //GET
-  public getTeachers(): Observable<any> {
-    return this.http.get<any>(this.urlApiTeacher + '/admin/teachers');
-  }
-
   public getFrequentQuestions(): Observable<any> {
     return this.http.get<any>(this.urlApi + '/common/getFrequentlyQuestions');
   }
@@ -34,9 +31,9 @@ export class ApiService {
   }
 
   public getClasses(): Observable<any> {
-    const teacherID = sessionStorage.getItem('idTeacher'); // Obtener teacherID de sessionStorage
-    const headers = new HttpHeaders().set('accept', 'application/json'); // Si necesitas establecer encabezados
-    const params = new HttpParams().set('teacherID', teacherID || ''); // Asegurar que teacherID no es null/undefined
+    const teacherID = sessionStorage.getItem('idTeacher');
+    const headers = new HttpHeaders().set('accept', 'application/json');
+    const params = new HttpParams().set('teacherID', teacherID || '');
 
     return this.http.get<any>(`${this.urlApi}/classes`, { headers, params });
   }
@@ -59,24 +56,32 @@ export class ApiService {
       { headers }
     );
   }
-  
+
   public studentsAmount(data: {
     teacherID: string;
     planID: string;
   }): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlApi + '/teacher/studentsAmount', data, {
+      headers,
+    });
+  }
+
+  public cancelSuscription(data: { userId: string }): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(
-      this.urlApi + '/teacher/studentsAmount',
+      this.urlApi + '/suscription/cancel-stripe-suscription',
       data,
       { headers }
     );
   }
 
-  public cancelSuscription(data: { userId: string }): Observable<any> {
+  public validateSub(data: { teacherID: string }): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlApi + '/suscription/cancel-stripe-suscription', data, { headers });
+    return this.http.post(this.urlApi + '/teacher/validateSub', data, {
+      headers,
+    });
   }
-  
 
   public deleteAccount(data: { teacherID: string }): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
@@ -141,11 +146,18 @@ export class ApiService {
     });
   }
 
-  public editClass(data: any): Observable<any> {
+  public editClass(data: {
+    idClass: string;
+    className: string;
+  }): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlApi + '/classes/editClass', data, {
-      headers,
-    });
+    return this.http.post(
+      this.urlApi + '/classes/editClass',
+      JSON.stringify(data),
+      {
+        headers,
+      }
+    );
   }
 
   public deleteClasses(data: any): Observable<any> {
@@ -163,7 +175,6 @@ export class ApiService {
   }
 
   public getStudentData(data: any): Observable<any> {
-    // Asegúrate de que la estructura de 'data' incluye 'student_id' y 'teacherID' en el cuerpo de la petición.
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.urlApi + '/students/getStudentData', data, {
       headers,
@@ -229,6 +240,17 @@ export class ApiService {
     });
   }
 
+  public addClassStudents(data: any): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+
+    console.log('URL llamada:', `${this.urlApi}/classes/addStudent`);
+    console.log('Datos enviados:', data);
+
+    return this.http.post(this.urlApi + '/classes/addNewStudentClass', data, {
+      headers,
+    });
+  }
+
   public addStudents(data: any): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
 
@@ -254,15 +276,11 @@ export class ApiService {
     });
   }
 
-  deleteStudent(ids: string | string[]): Observable<any> {
-    let payload;
-    // Si 'ids' es un arreglo, construye el payload con ese arreglo
-    if (Array.isArray(ids)) {
-      payload = { ids: ids };
-    } else {
-      // Si 'ids' es un string, construye el payload con un arreglo que contiene ese string
-      payload = { ids: ids };
-    }
+  public deleteStudent(
+    ids: string | string[],
+    teacherId: string
+  ): Observable<any> {
+    let payload = { ids: ids, teacherId: teacherId };
     return this.http.post(`${this.urlApi}/students/delete`, payload, {
       headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
     });

@@ -24,6 +24,7 @@ import { AddNewStudentModalComponent } from './modules/modals/add-new-student-mo
 import { AddedStudentModalComponent } from './modules/modals/added-student-modal/added-student-modal.component';
 import { EditTeacherModalComponent } from './modules/modals/edit-teacher-modal/edit-teacher-modal.component';
 import { HttpClientModule } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -54,6 +55,7 @@ import { HttpClientModule } from '@angular/common/http';
     BrowserAnimationsModule,
     SharedModule,
     MatTabsModule,
+    FormsModule,
     HttpClientModule,
     MatDialogModule,
   ],

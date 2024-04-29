@@ -6,16 +6,28 @@
     <div class="login-container">
       <form class="login-form">
         <h1>Email</h1>
-        <input type="text" placeholder="Email" />
+        <input
+          matInput
+          [(ngModel)]="email"
+          type="email"
+          name="mail"
+          placeholder="Email"
+          autocomplete="disabled"
+        />
         <h1>Password</h1>
-        <input type="password" placeholder="Password" />
-        <button
-          type="button"
-          class="login-button"
-          (click)="openVerifyAccountModal()"
-        >
+        <input
+          matInput
+          [(ngModel)]="password"
+          type="password"
+          name="contra"
+          placeholder="Password"
+          autocomplete="disabled"
+        />
+        <button type="button" class="login-button" (click)="verifyData()">
           Login
         </button>
+        <a style="text-align: center; margin-top: 5px;" (click)="openForgotPasswordModal()">
+          Forgot my password</a>
         <div class="separator"></div>
         <button type="button" class="signup-button" (click)="openSignUpModal()">
           Sign Up
