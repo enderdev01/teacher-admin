@@ -51,12 +51,8 @@ export class TeacherClassesComponent implements OnInit {
   }
   
 
-  navigateToProgress(idClass: string): void {
-    if (!idClass) {
-      console.error('ID de la clase es undefined');
-      return;
-    }
-    this.router.navigate(['/main/classes/progress', idClass]);
+  navigateToStudents(classId: string) {
+    this.router.navigate(['/main/teachers/students', { classId }]);
   }
 
   filterClasses(query: string): void {

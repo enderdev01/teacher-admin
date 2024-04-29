@@ -1,119 +1,157 @@
 import { SelectionModel } from '@angular/cdk/collections';
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { AddExistingStudentModalComponent } from 'src/app/modules/modals/add-existing-student-modal/add-existing-student-modal.component';
+import { AddNewStudentClassesComponent } from 'src/app/modules/modals/add-new-student-classes/add-new-student-classes.component';
 import { AddNewStudentModalComponent } from 'src/app/modules/modals/add-new-student-modal/add-new-student-modal.component';
 import { EditClassModalComponent } from 'src/app/modules/modals/edit-class-modal/edit-class-modal.component';
 import { EditStudentModalComponent } from 'src/app/modules/modals/edit-student-modal/edit-student-modal.component';
 import { ProgressStudentModalComponent } from 'src/app/modules/modals/progress-student-modal/progress-student-modal.component';
+import { ApiService } from 'src/app/service/api.service';
+import { ClassDataService } from './class-data.service';
 
 @Component({
   selector: 'app-teacher-students',
   templateUrl: './teacher-students.component.html',
-  styleUrls: ['./teacher-students.component.scss']
+  styleUrls: ['./teacher-students.component.scss'],
 })
 export class TeacherStudentsComponent implements OnInit {
-  currentComponent: string | null = null;
-  color = '#65447C';
-  students: any[] = [
-    {
-      name: 'Juan Perez',
-      class: 'Mathematics',
-      dateAdded: '15/01/2023',
-      lastConnection: '01/02/2023',
-    },
-    {
-      name: 'Ana Gomez',
-      class: 'History',
-      dateAdded: '20/01/2024',
-      lastConnection: '02/02/2024',
-    },
-    {
-      name: 'Juan Perez',
-      class: 'Mathematics',
-      dateAdded: '15/01/2023',
-      lastConnection: '01/02/2023',
-    },
-    {
-      name: 'Ana Gomez',
-      class: 'History',
-      dateAdded: '20/01/2024',
-      lastConnection: '02/02/2024',
-    },
-    
+  color = '#545FDF';
+  students: any[] = [];
+  dataSource = new MatTableDataSource<any>();
+  displayedColumns: string[] = [
+    'checkbox',
+    'name',
+    'class',
+    'dateAdded',
+    'lastConnection',
+    'actions',
   ];
+  selection = new SelectionModel<any>(true, []);
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatSort, { static: true }) sort: MatSort = new MatSort();
+  private subscription: Subscription = new Subscription();
+  classId: string | null = null;
+  list_students: any;
 
-  displayedColumns: string[] = ['checkbox', 'name', 'class', 'dateAdded', 'lastConnection', 'actions'];
-  dataSource = new MatTableDataSource(this.students);
-
-  @ViewChild(MatSort, { static: true })
-  sort: MatSort = new MatSort;
-
-  constructor(public dialog: MatDialog) {}
+  constructor(
+    private route: ActivatedRoute, // Añadir esto
+    private router: Router,
+    private apiService: ApiService,
+    public dialog: MatDialog,
+    private classDataService: ClassDataService
+  ) {}
+  
 
   ngOnInit(): void {
+    this.route.params.subscribe(params => {
+      this.classId = params['classId'];
+      console.log('Received class ID:', this.classId);
+      if (this.classId) {
+        this.loadStudents();
+      } else {
+        console.error('Class ID is missing from the URL');
+      }
+    });
+  }
+  
+  ngAfterViewInit(): void {
+    // Asigna el paginador y el ordenamiento después de que la vista se inicialice
+    this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
 
-  openModal() {
-    const dialogRef = this.dialog.open(AddNewStudentModalComponent, {
-      width: '100vw',
-      height: '100vh',
-    });
-
-    dialogRef.afterClosed().subscribe((result) => {
-      console.log('The dialog was closed');
-      if (result) {
-        this.students.push(result);
-        this.dataSource.data = this.students;
-      }
+  loadStudents(): void {
+    if (!this.classId) return;
+    this.apiService.getListStudents({ idClass: this.classId }).subscribe({
+      next: (response) => {
+        this.dataSource.data = response.students;
+        console.log('Students loaded', this.dataSource.data);
+      },
+      error: (error) => console.error('Error fetching students:', error),
     });
   }
-  openAddExistingStudentModal() {
-    const dialogRef = this.dialog.open(AddExistingStudentModalComponent, {
-      width: '344px',
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The add existing student dialog was closed');
-    });
-  }
-
-  openAddNewStudentModal() {
-    const dialogRef = this.dialog.open(AddNewStudentModalComponent, {
-      width: '600px',
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The add new student dialog was closed');
-      if (result) {
-        this.students.push(result); 
-        this.dataSource.data = this.students; 
-      }
-    });
-  }
-
-  openEditStudentModal(studentData: any) {
-    this.dialog.open(EditStudentModalComponent, {
-      width: '600px',
-      data: studentData
-    });
-  }
-
-  openProgressStudentModal(studentData: any) {
+  openProgressStudentModal(student: any): void {
     this.dialog.open(ProgressStudentModalComponent, {
       width: '1200px',
-      data: studentData
+      data: { studentId: student.id, classId: this.classId },
     });
+  }
+
+  deleteStudent(studentId: string): void {
+    if (!studentId || !this.classId) {
+      console.error('Student ID or class ID missing');
+      return;
+    }
+
+    if (confirm('Are you sure you want to delete this student?')) {
+      const payload = {
+        class_id: this.classId,
+        student_id: [studentId], // Asegúrate de que el backend espera un arreglo aquí
+      };
+      this.apiService.deleteStudentsClass(payload).subscribe({
+        next: () => {
+          console.log('Deleted student successfully');
+          this.loadStudents(); // Recargar la lista de estudiantes después de la eliminación
+        },
+        error: (err) =>
+          console.error('There was an error deleting the student', err),
+      });
+    }
+  }
+
+  applyFilter(filterValue: string) {
+    this.list_students.filter = filterValue.trim().toLowerCase();
+    console.log(this.list_students.filter);
+    if (this.list_students.paginator) {
+      this.list_students.paginator.firstPage();
+    }
+  }
+
+  applyClassFilter(hasClass: string) {
+    this.getStudents(hasClass);
+  }
+  getStudents(hasClass: string) {
+    throw new Error('Method not implemented.');
+  }
+  openAddExistingStudentModal(): void {
+    this.dialog
+      .open(AddExistingStudentModalComponent, { width: '40vw', height: 'auto' })
+      .afterClosed()
+      .subscribe(() => {
+        this.loadStudents();
+      });
+  }
+
+  openAddNewStudentModal(): void {
+    if (this.classId !== null) {
+      sessionStorage.setItem('classId', this.classId);
+    }
+    this.dialog
+      .open(AddNewStudentClassesComponent, { width: '40vw', height: 'auto' })
+      .afterClosed()
+      .subscribe(() => {
+        this.loadStudents();
+      });
+  }
+
+  openEditStudentModal(student: any): void {
+    this.dialog
+      .open(EditStudentModalComponent, { data: student, width: '600px' })
+      .afterClosed()
+      .subscribe(() => {
+        this.loadStudents();
+      });
   }
 
   hasStudents(): boolean {
     return this.dataSource.data.length > 0;
   }
-
-  selection = new SelectionModel<any>(true, []);
 
   isAllSelected() {
     const numSelected = this.selection.selected.length;
@@ -121,18 +159,21 @@ export class TeacherStudentsComponent implements OnInit {
     return numSelected === numRows;
   }
 
-
-  masterToggle() {
-    this.isAllSelected() ?
-        this.selection.clear() :
-        this.dataSource.data.forEach(row => this.selection.select(row));
+  masterToggle(): void {
+    this.isAllSelected()
+      ? this.selection.clear()
+      : this.dataSource.data.forEach((row) => this.selection.select(row));
   }
-
   checkboxLabel(row?: any): string {
     if (!row) {
       return `${this.isAllSelected() ? 'deselect' : 'select'} all`;
     }
-    return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
+    return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${
+      row.position + 1
+    }`;
   }
 
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
 }

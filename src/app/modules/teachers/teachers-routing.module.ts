@@ -15,7 +15,7 @@ const routes: Routes = [
     component: TeacherClassesComponent,
   },
   {
-    path: 'students',
+    path: 'students/:classId', 
     component: TeacherStudentsComponent,
   },
   // ... otras rutas hijas ...

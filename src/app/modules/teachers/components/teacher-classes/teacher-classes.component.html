@@ -24,11 +24,11 @@
 
 <div *ngIf="filteredClasses.length; else noClassesTemplate" class="down">
   <div class="classes-container">
-    <div *ngFor="let clase of filteredClasses" class="classes" (click)="navigateToProgress(clase.id)">
+    <div *ngFor="let clase of filteredClasses" class="classes" (click)="navigateToStudents(clase.id)">
       <h1>{{ clase.className }}</h1>
       <img src="{{ clase.imageUrl || '../assets/img/teach.png' }}" width="100px" />
       <div class="buttons" (click)="$event.stopPropagation()">
-        <button mat-button (click)="navigateToProgress(clase.id)">
+        <button mat-button (click)="navigateToStudents(clase.id)">
           <div class="button-container">
             <img src="../assets/img/Content icon.svg" class="content-icon" width="20" height="20" />
             <p>Progress</p>
