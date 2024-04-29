@@ -11,15 +11,15 @@ const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'teachers',
-    component: TeachersComponent,
-    // canActivate: [AuthGuard],
+    path: 'main',
+    component: MainComponent,
+    canActivate: [AuthGuard],
     children: [
       {
         path: '',
         loadChildren: () =>
-          import('./modules/teachers/teachers.module').then((m) => m.TeachersModule),
-        // canActivate: [AuthGuard],
+          import('./modules/main/main.module').then((m) => m.MainModule),
+          canActivate: [AuthGuard],
       },
     ],
   },

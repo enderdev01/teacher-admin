@@ -3,13 +3,12 @@ import { RouterModule, Routes } from '@angular/router';
 import { TeacherClassesComponent } from './components/teacher-classes/teacher-classes.component';
 import { TeacherMainComponent } from './components/teacher-main/teacher-main.component';
 import { TeacherStudentsComponent } from './components/teacher-students/teacher-students.component';
+import { TeachersComponent } from './teachers.component';
 
 const routes: Routes = [
-
-
   {
     path: '',
-    component: TeacherMainComponent, 
+    component: TeachersComponent,
   },
   {
     path: 'classes',
@@ -20,11 +19,10 @@ const routes: Routes = [
     component: TeacherStudentsComponent,
   },
   // ... otras rutas hijas ...
-  
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class TeachersRoutingModule { }
+export class TeachersRoutingModule {}

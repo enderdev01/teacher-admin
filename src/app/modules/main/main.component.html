@@ -12,7 +12,7 @@
           <img src="../assets/img/Classes.svg" />
           Content
         </button>
-        <button class="students-btn" mat-button routerLink="teachers">
+        <button class="students-btn" mat-button (click)="navigate('/main/teachers')">
           <img src="../assets/img/students.svg" />
           Teachers
         </button>
@@ -25,14 +25,13 @@
       </div>
     </div>
   </mat-drawer>
-    
+
   <mat-drawer-content class="bar-top">
     <mat-toolbar color="primary" class="mat-toolbar-content-right">
-      
+
       <img src="../assets/img/LOGOV2.png" alt="Logo" class="logo-imagen" />
     </mat-toolbar>
     <router-outlet></router-outlet>
   </mat-drawer-content>
-      
+
 </mat-drawer-container>
-   

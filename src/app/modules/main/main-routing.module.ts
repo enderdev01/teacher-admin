@@ -7,12 +7,12 @@ import { TeacherStudentsComponent } from '../teachers/components/teacher-student
 
 const routes: Routes = [
   {
-    path: '',
+    path: 'main',
     component: MainComponent,
     children: [
       { path: 'profile', component: ProfileComponent },
-      { path: 'content', 
-        loadChildren: () => import('../content/content.module').then(m => m.ContentModule) 
+      { path: 'content',
+        loadChildren: () => import('../content/content.module').then(m => m.ContentModule)
       },
       {
         path: 'teachers',
@@ -20,7 +20,7 @@ const routes: Routes = [
       },
     ],
   },
-  
+
 ];
 
 @NgModule({

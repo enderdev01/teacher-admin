@@ -26,6 +26,7 @@ import { EditTeacherModalComponent } from './modules/modals/edit-teacher-modal/e
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ForgotPasswordComponent } from './modules/modals/forgot-password/forgot-password.component';
+import { MainModule } from './modules/main/main.module';
 
 @NgModule({
   declarations: [
@@ -60,6 +61,7 @@ import { ForgotPasswordComponent } from './modules/modals/forgot-password/forgot
     FormsModule,
     HttpClientModule,
     MatDialogModule,
+    MainModule
   ],
   providers: [],
   bootstrap: [AppComponent]
