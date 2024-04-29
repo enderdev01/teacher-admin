@@ -1,39 +1,37 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-
+import { MainComponent } from './modules/main/main.component';
+import { AuthGuard } from './guards/auth.guard';
+import { TeachersComponent } from './modules/teachers/teachers.component';
 
 const routes: Routes = [
   {
     path: '',
     redirectTo: 'main',
-    pathMatch: 'full'
-  },
-  
-  {
-    path: 'main',
-    loadChildren: () =>
-      import('./modules/main/main.module').then((m) => m.MainModule),
-  },
-  {
-    path: 'login',
-    loadChildren: () =>
-      import('./modules/login/login.module').then((m) => m.LoginModule),
-  },
-  {
-    path: 'content',
-    loadChildren: () =>
-      import('./modules/content/content.module').then((m) => m.ContentModule),
+    pathMatch: 'full',
   },
   {
     path: 'teachers',
-    loadChildren: () =>
-      import('./modules/teachers/teachers.module').then((m) => m.TeachersModule),
+    component: TeachersComponent,
+    // canActivate: [AuthGuard],
+    children: [
+      {
+        path: '',
+        loadChildren: () =>
+          import('./modules/teachers/teachers.module').then((m) => m.TeachersModule),
+        // canActivate: [AuthGuard],
+      },
+    ],
   },
-  
+  {
+    path: 'auth',
+    loadChildren: () =>
+      import('./modules/auth/auth.module').then((m) => m.AuthModule),
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

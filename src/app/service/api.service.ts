@@ -8,15 +8,13 @@ import { Observable, map } from 'rxjs';
 export class ApiService {
   private urlApi =
     'http://test-loritosworlddash.us-east-2.elasticbeanstalk.com/dashboard';
+  private urlAdminApi =
+    'http://test-loritosworlddash.us-east-2.elasticbeanstalk.com/admin';
   // private urlApi = 'https://backend-loritos.onrender.com/dashboard';
 
   constructor(private http: HttpClient) {}
 
   //GET
-  public getFrequentQuestions(): Observable<any> {
-    return this.http.get<any>(this.urlApi + '/common/getFrequentlyQuestions');
-  }
-
   public getStudents(hasClass?: string): Observable<any> {
     let params = new HttpParams().set(
       'teacherID',
@@ -45,18 +43,6 @@ export class ApiService {
   }
 
   //POST
-  public freeSuscription(data: {
-    teacherID: string;
-    planID: string;
-  }): Observable<any> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(
-      this.urlApi + '/suscription/freeSubscribeTeacher',
-      data,
-      { headers }
-    );
-  }
-
   public studentsAmount(data: {
     teacherID: string;
     planID: string;
@@ -67,18 +53,10 @@ export class ApiService {
     });
   }
 
-  public cancelSuscription(data: { userId: string }): Observable<any> {
+  // Se cambiara para Admin
+  public getTeachers(): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(
-      this.urlApi + '/suscription/cancel-stripe-suscription',
-      data,
-      { headers }
-    );
-  }
-
-  public validateSub(data: { teacherID: string }): Observable<any> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlApi + '/teacher/validateSub', data, {
+    return this.http.get(this.urlApi + '/teacher/getData', {
       headers,
     });
   }
@@ -93,13 +71,6 @@ export class ApiService {
   public studentProgress(data: any): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.urlApi + '/classes/student/progress', data, {
-      headers,
-    });
-  }
-
-  public createClass(data: any): Observable<any> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlApi + '/classes/create', data, {
       headers,
     });
   }
@@ -183,14 +154,14 @@ export class ApiService {
 
   public singUp(data: any): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlApi + '/auth/singup', data, {
+    return this.http.post(this.urlAdminApi + '/singup', data, {
       headers,
     });
   }
 
   public login(data: any): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlApi + '/auth/login', data, {
+    return this.http.post(this.urlAdminApi + '/login', data, {
       headers,
     });
   }
@@ -200,35 +171,21 @@ export class ApiService {
       'Content-Type': 'application/json',
       authorization: token,
     });
-    return this.http.post(this.urlApi + '/auth/ping', data, {
+    return this.http.post(this.urlAdminApi + '/ping', data, {
+      headers,
+    });
+  }
+  
+  public forgotPassword(data: any): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlAdminApi + '/lost_password', data, {
       headers,
     });
   }
 
   public changePasword(data: any): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlApi + '/teacher/changePassword', data, {
-      headers,
-    });
-  }
-
-  public forgotPassword(data: any): Observable<any> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlApi + '/auth/lost_password', data, {
-      headers,
-    });
-  }
-
-  public getTeacherData(data: any): Observable<any> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlApi + '/teacher/getData', data, {
-      headers,
-    });
-  }
-
-  public sendMessage(data: any): Observable<any> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlApi + '/contact/sendMessage', data, {
+    return this.http.post(this.urlAdminApi + '/teacher/changePassword', data, {
       headers,
     });
   }
@@ -286,44 +243,10 @@ export class ApiService {
     });
   }
 
-  public generateCheckoutLink(data: any): Observable<any> {
+  public getClassCredentials(data: any): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(
-      this.urlApi + '/suscription/create-checkout-session',
-      data,
-      {
-        headers,
-      }
-    );
-  }
-
-  public checkCheckoutLink(data: any): Observable<any> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(
-      this.urlApi + '/suscription/check-stripe-session',
-      data,
-      {
-        headers,
-      }
-    );
-  }
-
-  public canceledOperation(data: string): Observable<any> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(
-      this.urlApi + '/suscription/check-stripe-session',
-      data,
-      {
-        headers,
-      }
-    );
-  }
-
-  public getClassCredentials(classId: string): Observable<Blob> {
-    return this.http.post<Blob>(
-      `${this.urlApi}/classes/getCredentials`,
-      { idClass: classId },
-      { responseType: 'blob' as 'json' }
-    );
+    return this.http.post(this.urlApi + '/classes/getCredentials', data, {
+      headers,
+    });
   }
 }

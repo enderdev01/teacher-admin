@@ -1,44 +1,49 @@
+.main{
+  width: auto;
+  padding: 40px;
+  border-radius: 4px;
+  border: 2px solid #545FDF;
+}
+
 .modal {
-  width: 300px;
-  margin: auto;
   padding: 20px;
-  position: relative;
-  font-family: Arial, sans-serif;
-  background-color: #fff;
-  border-radius: 8px;
-  border: 1px solid #f0f0f0; /* Un color de borde claro que no contrastará fuertemente con el fondo blanco */
+  background-color: transparent;
 }
 
 
 .modal-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-}
-
-.close-button {
-  border: none;
-  background: none;
-  cursor: pointer;
-  margin-bottom: 50px;
+  color: #545FDF;
+  h2{
+  font-size: 30px;
+  }
 }
 
 .modal-body {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .modal-body input {
   padding: 10px;
+  width: 375px;
+  margin-top: 15px;
   margin-bottom: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 2px solid black;
 }
 
 .send-button {
   padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background-color: #f9f9f9;
+  width: 400px;
+  border: 2px solid black;
+  border-radius: 10px;
+  background-color: #545FDF;
+  color: white;
+  margin-top: 20px;
+  margin-bottom: -20px;
   cursor: pointer;
 }

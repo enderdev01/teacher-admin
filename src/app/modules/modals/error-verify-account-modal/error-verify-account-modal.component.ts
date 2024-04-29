@@ -10,12 +10,10 @@ export class ErrorVerifyAccountModalComponent {
   constructor(public dialogRef: MatDialogRef<ErrorVerifyAccountModalComponent>) {}
 
   retry() {
-    // Cierras el modal y pasas el resultado 'retry'
     this.dialogRef.close('retry');
   }
 
   close() {
-    // Esto simplemente cierra el modal sin pasar ningún resultado
     this.dialogRef.close();
   }
 }

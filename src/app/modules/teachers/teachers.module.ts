@@ -16,6 +16,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { MaterialModule } from 'src/app/shared/material/material.module';
+import { FormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -33,6 +34,7 @@ import { MaterialModule } from 'src/app/shared/material/material.module';
     TeachersRoutingModule,
     MatIconModule,
     MatSortModule,
+    FormsModule,
     MatFormFieldModule,
     MatInputModule,
     MatTableModule,

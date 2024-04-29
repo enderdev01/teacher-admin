@@ -1,17 +1,104 @@
 <div class="signup-modal">
   <div class="signup-header">
     <h1>Sign Up</h1>
-    <button class="close-button" (click)="close()">X</button>
   </div>
-  <form class="signup-form">
-    <input type="text" placeholder="Email">
-    <input type="email" placeholder="Password">
-    <input type="password" placeholder="Confirm Password">
-    <div class="checkbox-container">
-      <label><input type="checkbox"> I agree terms terms conditions</label>
-      <label><input type="checkbox"> I agree data treatment</label>
+  <form class="signup-form" #signUpForm="ngForm">
+    <h1>Name</h1>
+    <input
+      type="text"
+      placeholder="Name"
+      [(ngModel)]="name"
+      name="name"
+      required
+      #nameField="ngModel"
+    />
+    <div *ngIf="nameField.invalid && nameField.touched" class="alert">
+      Name is required.
     </div>
-    <!-- Cambio aquí: ahora es un botón normal y utiliza (click) en lugar de type="submit" -->
-    <button type="button" class="signup-button" (click)="onSubmit()">Sign Up</button>
+
+    <h1>Last Name</h1>
+    <input
+      type="text"
+      placeholder="Last Name"
+      [(ngModel)]="lastName"
+      name="lastname"
+      required
+      #lastNameField="ngModel"
+    />
+    <div *ngIf="lastNameField.invalid && lastNameField.touched" class="alert">
+      Last name is required.
+    </div>
+
+    <h1>Email</h1>
+    <input
+      type="email"
+      placeholder="Email"
+      [(ngModel)]="email"
+      name="email"
+      required
+      #emailField="ngModel"
+    />
+    <div *ngIf="emailField.invalid && emailField.touched" class="alert">
+      Email is required.
+    </div>
+
+    <h1>Password</h1>
+    <input
+      type="password"
+      placeholder="Password"
+      [(ngModel)]="password"
+      name="password"
+      required
+      #passwordField="ngModel"
+    />
+    <div *ngIf="passwordField.invalid && passwordField.touched" class="alert">
+      Password is required.
+    </div>
+
+    <h1>Confirm Password</h1>
+    <input
+      type="password"
+      placeholder="Confirm Password"
+      [(ngModel)]="confirmPassword"
+      name="confirmPassword"
+      required
+      #confirmPasswordField="ngModel"
+    />
+    <div
+      *ngIf="confirmPasswordField.invalid && confirmPasswordField.touched"
+      class="alert"
+    >
+      Confirming password is required.
+    </div>
+
+    <div class="checkbox-container">
+      <label>
+        <input
+          type="checkbox"
+          [(ngModel)]="agreeToTerms"
+          name="agreeToTerms"
+          required
+        />
+        I agree to terms and conditions
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          [(ngModel)]="agreeToDataTreatment"
+          name="agreeToDataTreatment"
+          required
+        />
+        I agree to the data treatment
+      </label>
+    </div>
+
+    <button
+      type="button"
+      class="signup-button"
+      [disabled]="!signUpForm.valid || !agreeToTerms || !agreeToDataTreatment"
+      (click)="onSubmit()"
+    >
+      Sign Up
+    </button>
   </form>
 </div>

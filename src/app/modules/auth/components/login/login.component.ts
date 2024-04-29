@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
-import { catchError, of, throwError } from 'rxjs';
 import { SignUpModalComponent } from 'src/app/modules/modals/sign-up-modal/sign-up-modal.component';
 import { ApiService } from 'src/app/service/api.service';
-import { EmailConfirmationModalComponent } from '../modals/email-confirmation-modal/email-confirmation-modal.component';
-import { ErrorVerifyAccountModalComponent } from '../modals/error-verify-account-modal/error-verify-account-modal.component';
-import { ForgotPasswordComponent } from '../modals/forgot-password/forgot-password.component';
+import { catchError, of, throwError } from 'rxjs';
+import { ErrorVerifyAccountModalComponent } from 'src/app/modules/modals/error-verify-account-modal/error-verify-account-modal.component';
+import { ForgotPasswordComponent } from 'src/app/modules/modals/forgot-password/forgot-password.component';
+import { EmailConfirmationModalComponent } from 'src/app/modules/modals/email-confirmation-modal/email-confirmation-modal.component';
 
 @Component({
   selector: 'app-login',
@@ -37,8 +37,8 @@ export class LoginComponent implements OnInit {
         sessionStorage.setItem('token', loginResponse.token); // Save the token from the login response
         this.apiService.ping({}, loginResponse.token).subscribe((pingResponse) => {
           if (pingResponse.email_verified) {
-            sessionStorage.setItem('idTeacher', pingResponse.userId);
-            this.checkSubscription();
+            this.router.navigate(['/teachers']);
+            console.log("login")
           } else {
             this.openVerifyAccountModal();
           }
@@ -47,21 +47,7 @@ export class LoginComponent implements OnInit {
     });
   }
 
-  checkSubscription() {
-    const teacherID = sessionStorage.getItem('idTeacher');
-    if (teacherID) {
-      this.apiService.validateSub({ teacherID }).subscribe(validateResponse => {
-        if (validateResponse && validateResponse.has_sub) {
-          this.router.navigate(['/main/classes']);
-        } else {
-          this.router.navigate(['/subscription']);
-        }
-      });
-    } else {
-      console.error('No teacher ID found in sessionStorage');
-      this.openErrorVerifyAccountModal(); // Or handle this case as needed
-    }
-  }
+  
 
   verifyData() {
     const payload = {

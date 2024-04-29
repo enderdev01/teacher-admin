@@ -25,6 +25,7 @@ import { AddedStudentModalComponent } from './modules/modals/added-student-modal
 import { EditTeacherModalComponent } from './modules/modals/edit-teacher-modal/edit-teacher-modal.component';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { ForgotPasswordComponent } from './modules/modals/forgot-password/forgot-password.component';
 
 @NgModule({
   declarations: [
@@ -44,6 +45,7 @@ import { FormsModule } from '@angular/forms';
     ProgressStudentModalComponent,
     EditClassModalComponent,
     EditStudentModalComponent,
+    ForgotPasswordComponent,
     EditTeacherModalComponent,
   ],
   imports: [

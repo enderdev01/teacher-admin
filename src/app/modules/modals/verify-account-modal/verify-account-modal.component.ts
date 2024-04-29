@@ -14,12 +14,9 @@ export class VerifyAccountModalComponent {
   ) {}
 
   openErrorVerifyAccountModal() {
-    // Cierra el modal actual antes de abrir uno nuevo
     this.close();
 
-    // Abre el modal de error
     this.dialog.open(ErrorVerifyAccountModalComponent, {
-      // configuraciones adicionales si son necesarias
     });
   }
 
