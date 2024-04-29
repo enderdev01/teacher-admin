@@ -1,58 +1,108 @@
 <div class="section">
   <div class="left">
-    <div class="game-container"></div>
-    <div class="description">
+    <div class="game-container" *ngIf="!gameSelected && !imageSelected"></div>
+    <div *ngIf="gameSelected" style="display: flex; justify-content: center">
+      <iframe
+        [src]="gameSelected | safe"
+        style="width: 1420px; height: 800px; border: 0"
+      ></iframe>
+    </div>
+    <div class="description" *ngIf="descriptionGame">
       <p class="desc">
         Description
         <br />
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-        commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-        velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-        occaecat cupidatat non proident, sunt in culpa qui officia deserunt
-        mollit anim id est laborum
+        {{ descriptionGame }}
+      </p>
+    </div>
+    <div *ngIf="imageSelected" style="display: flex; justify-content: center">
+      <img [src]="imageSelected" alt="Red dot" />
+    </div>
+    <div class="description" *ngIf="descriptionImage">
+      <p class="desc">
+        Description
+        <br />
+        {{ descriptionImage }}
       </p>
     </div>
   </div>
   <div class="rigth">
     <div class="rigth-menu">
       <h2>Macaws</h2>
-      <div class="content-menu">
-        <mat-accordion>
-          <mat-expansion-panel class="mat-elevation-z0 remove-mat-expansion-panel-padding" hideToggle>
+      <div class="content-menu" *ngIf="this.macawsContent">
+        <mat-accordion *ngFor="let item of macawsContent">
+          <mat-expansion-panel
+            class="mat-elevation-z0 remove-mat-expansion-panel-padding"
+            hideToggle
+          >
             <mat-expansion-panel-header>
-              <mat-panel-title>UNIT 1</mat-panel-title>
+              <mat-panel-title>{{ item.name }}</mat-panel-title>
             </mat-expansion-panel-header>
-            <div class="content">
-              <button>Pop It</button>
-              <button>Splash</button>
-              <button>Dark maze</button>
-            </div>
-          </mat-expansion-panel>
-        </mat-accordion>
-        <mat-accordion>
-          <mat-expansion-panel class="mat-elevation-z0 remove-mat-expansion-panel-padding" hideToggle>
-            <mat-expansion-panel-header>
-              <mat-panel-title>UNIT 2</mat-panel-title>
-            </mat-expansion-panel-header>
-            <div class="content">
-              <button>Pop It</button>
-              <button>Splash</button>
-              <button>Dark maze</button>
-            </div>
-          </mat-expansion-panel>
-        </mat-accordion>
-        <mat-accordion>
-          <mat-expansion-panel class="mat-elevation-z0 remove-mat-expansion-panel-padding" hideToggle>
-            <mat-expansion-panel-header>
-              <mat-panel-title>UNIT 3</mat-panel-title>
-            </mat-expansion-panel-header>
-            <div class="content">
-              <button>Pop It</button>
-              <button>Splash</button>
-              <button>Dark maze</button>
-            </div>
+
+            <mat-accordion>
+              <mat-expansion-panel
+                class="mat-elevation-z0 remove-mat-expansion-panel-padding"
+                hideToggle
+              >
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <img
+                      src="../../../../../../assets/svg/document.svg"
+                      alt="Content"
+                    />
+                    <h1>DOCUMENTS</h1>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div
+                  class="content"
+                  *ngFor="let item of item.content.listDocuments"
+                >
+                  <a (click)="selectImage(item.embed_code, item.description)">
+                    <img
+                      *ngIf="item.fileType == 4"
+                      src="../../../../../../assets/svg/document.svg"
+                      alt="Icon"
+                    />
+                    <h1>{{ item.title }}</h1>
+                  </a>
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
+
+            <mat-accordion>
+              <mat-expansion-panel
+                class="mat-elevation-z0 remove-mat-expansion-panel-padding"
+                hideToggle
+              >
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <img
+                      src="../../../../../../assets/svg/folder.svg"
+                      alt="Content"
+                    />
+                    <h1>CONTENT</h1>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+
+                <div
+                  class="content"
+                  *ngFor="let item of item.content.listContent"
+                >
+                  <a (click)="selectGame(item.embed_code, item.description)">
+                    <img
+                      *ngIf="item.fileType == 3"
+                      src="../../../../../../assets/svg/game.svg"
+                      alt="Icon"
+                    />
+                    <img
+                      *ngIf="item.fileType == 4"
+                      src="../../../../../../assets/svg/video.svg"
+                      alt="Icon"
+                    />
+                    <h1>{{ item.title }}</h1>
+                  </a>
+                </div>
+              </mat-expansion-panel>
+            </mat-accordion>
           </mat-expansion-panel>
         </mat-accordion>
       </div>

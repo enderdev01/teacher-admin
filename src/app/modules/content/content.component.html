@@ -7,15 +7,17 @@
     <button 
       mat-raised-button 
       class="macaws" 
-      routerLink="./macaws"
+      routerLink="macaws"
+      (click)="obtainContent(1)"
       >
       MACAWS
     </button>
     <button
       mat-raised-button
       class="parrots"
-      routerLink="./parrots"
-      >
+      routerLink="parrots"
+      (click)="obtainContent(2)"
+    >
       PARROTS
     </button>
   </section>

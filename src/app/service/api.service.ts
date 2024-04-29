@@ -41,6 +41,13 @@ export class ApiService {
       this.urlApi + '/suscription/plans?plan_id=' + plan_id
     );
   }
+  
+  public getTeachers(): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.get(this.urlAdminApi + '/teachers', {
+      headers,
+    });
+  }
 
   //POST
   public studentsAmount(data: {
@@ -53,13 +60,6 @@ export class ApiService {
     });
   }
 
-  // Se cambiara para Admin
-  public getTeachers(): Observable<any> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.get(this.urlApi + '/teacher/getData', {
-      headers,
-    });
-  }
 
   public deleteAccount(data: { teacherID: string }): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });

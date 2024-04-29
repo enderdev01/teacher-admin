@@ -8,14 +8,19 @@ import { MaterialModule } from 'src/app/shared/material/material.module';
 import { ProfileComponent } from '../profile/profile.component';
 import { ContentComponent } from '../content/content.component';
 import { ParrotsComponent } from '../content/components/parrots/parrots.component';
-import { MacawsComponent } from '../content/components/macaws/macaws.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
+import { SafePipe } from 'src/app/pipes/safe.pipe';
+import { MacawsComponent } from '../content/components/macaws/macaws.component';
 
 @NgModule({
   declarations: [
     MainComponent,
+    SafePipe,
+    ParrotsComponent,
+    ContentComponent,
+    MacawsComponent,
     ProfileComponent,
   ],
   imports: [

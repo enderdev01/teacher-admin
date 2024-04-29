@@ -12,4 +12,11 @@ export class MainComponent {
   navigate(path: string) {
     this.router.navigate([path]);
   }
+  logOut() {
+    if (confirm('Are you sure you want to log out?')) {
+      sessionStorage.removeItem('teacherData');
+      sessionStorage.removeItem('idTeacher');
+      this.router.navigate(['auth']);
+    }
+  }
 }

@@ -12,8 +12,9 @@
     font-size: 3.5rem;
   }
   h1 {
-    color: #65447C; /* Hace el texto de color azul */
+    color: #545fdf; /* Hace el texto de color azul */
     font-size: 48px;
+    font-weight: bold;
   }
 
   .botones {
@@ -32,6 +33,7 @@
       background-position: center;
       background-size: contain;
       color: white;
+      font-weight: bold;
       -webkit-text-stroke-width: 2px;
       -webkit-text-stroke-color: black;
     }
@@ -44,9 +46,27 @@
       background-repeat: no-repeat;
       background-position: center;
       background-size: contain;
+      font-weight: bold;
       color: white;
       -webkit-text-stroke-width: 2px;
       -webkit-text-stroke-color: black;
     }
+  }
+}
+
+@media (max-width: 768px) {
+
+  h1 {
+    color: #545fdf; /* Hace el texto de color azul */
+    font-size: 28px !important;
+    font-weight: bold;
+  }
+
+  .macaws{
+    font-size: 35px !important;
+  }
+  
+  .parrots{
+    font-size: 35px !important;
   }
 }

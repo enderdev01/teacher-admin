@@ -1,37 +1,27 @@
-import { Component } from '@angular/core';
-import { AddGameModalComponent } from '../modals/add-game-modal/add-game-modal.component';
-import { MatDialog } from '@angular/material/dialog';
+import { Component, OnInit } from '@angular/core';
+import { ApiService } from 'src/app/service/api.service';
 
 @Component({
   selector: 'app-content',
   templateUrl: './content.component.html',
   styleUrls: ['./content.component.scss']
 })
-export class ContentComponent {
-  constructor(public dialog: MatDialog) {}
+export class ContentComponent  implements OnInit {
 
-  showParrots = false;
-  showMacaws = false;
+  currentContent!: string;
+  constructor(private apiService: ApiService) {}
 
-  toggleParrots(): void {
-    this.showParrots = !this.showParrots;
-    this.showMacaws = false; // Asegúrate de que solo se muestra uno a la vez
+  ngOnInit() {
+
   }
 
-  toggleMacaws(): void {
-    this.showMacaws = !this.showMacaws;
-    this.showParrots = false; // Asegúrate de que solo se muestra uno a la vez
+  getContent(data: any) {
+    this.apiService.getContent(data).subscribe((data) => {
+      console.log('CONTENT', data.data);
+    });
   }
 
-  openAddGameModal() {
-    const dialogRef = this.dialog.open(AddGameModalComponent, {
-      width: '600px'
-      // Puedes pasar datos al modal si es necesario usando 'data': { ... }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The add game dialog was closed', result);
-      // Manejar los resultados del modal aquí
-    });
+  obtainContent(id: number){
+    const data = {contentTypeId: id}
   }
 }

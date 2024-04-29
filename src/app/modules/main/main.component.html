@@ -8,19 +8,18 @@
         </button>
       </div>
       <div class="menu-container">
-        <button class="classes-btn" mat-button  routerLink="content">
+        <button class="classes-btn" mat-button routerLink="content">
           <img src="../assets/img/Classes.svg" />
           Content
         </button>
-        <button class="students-btn" mat-button (click)="navigate('/main/teachers')">
+        <button class="students-btn" mat-button (click)="navigate('/teachers')">
           <img src="../assets/img/students.svg" />
           Teachers
         </button>
       </div>
       <div class="menu-container">
-        <button class="settings-btn" mat-button>
-          <img src="../assets/img/settings.svg" />
-          Settings
+        <button class="settings-btn" mat-button (click)="logOut()">
+          <img src="../assets/img/settings.svg" />Log Out
         </button>
       </div>
     </div>
@@ -28,10 +27,8 @@
 
   <mat-drawer-content class="bar-top">
     <mat-toolbar color="primary" class="mat-toolbar-content-right">
-
       <img src="../assets/img/LOGOV2.png" alt="Logo" class="logo-imagen" />
     </mat-toolbar>
     <router-outlet></router-outlet>
   </mat-drawer-content>
-
 </mat-drawer-container>
