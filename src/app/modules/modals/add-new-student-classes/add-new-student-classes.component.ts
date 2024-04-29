@@ -1,24 +1,35 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { ApiService } from 'src/app/service/api.service';
+import { ClassDataService } from '../../teachers/components/teacher-students/class-data.service';
 
 @Component({
   selector: 'app-add-new-student-classes',
   templateUrl: './add-new-student-classes.component.html',
-  styleUrls: ['./add-new-student-classes.component.scss']
+  styleUrls: ['./add-new-student-classes.component.scss'],
 })
-export class AddNewStudentClassesComponent implements OnInit{
+export class AddNewStudentClassesComponent implements OnInit {
+  classId: string | null = null;
+  teacherId: string | null = null;
   [x: string]: any;
   studentList: string[] = [];
-  constructor(public dialog: MatDialog,
+  constructor(
+    public dialog: MatDialog,
     public dialogRef: MatDialogRef<AddNewStudentClassesComponent>,
-    private apiService: ApiService) {}
+    private classDataService: ClassDataService,
+    private apiService: ApiService
+  ) {}
 
-  ngOnInit(){
-  
+  ngOnInit(): void {
+    this.classDataService.currentClassId.subscribe((classId) => {
+      this.classId = classId;
+    });
+    this.classDataService.currentTeacherId.subscribe((teacherId) => {
+      this.teacherId = teacherId;
+    });
   }
 
-  handleInput(event: any): void{
+  handleInput(event: any): void {
     const inputValue = event.target.value;
     this.studentList = inputValue.split('\n').map((names: any) => names.trim());
   }
@@ -29,7 +40,6 @@ export class AddNewStudentClassesComponent implements OnInit{
       this.dialogRef.close({ saved: true });
     });
   }
-  
 
   openAddedStudentModal() {
     const dialogRef = this.dialog.open(AddNewStudentClassesComponent, {
@@ -37,13 +47,17 @@ export class AddNewStudentClassesComponent implements OnInit{
     });
   }
 
-  saveStudents(){
-    const data = {
-      names: this.studentList,
-      teacherId: sessionStorage.getItem("idTeacher"),
-      classId: sessionStorage.getItem("classId")
+  saveStudents(): void {
+    if (this.classId && this.teacherId) {
+      const data = {
+        names: this.studentList,
+        teacherId: this.teacherId,
+        classId: this.classId,
+      };
+      this.addStudent(data);
+    } else {
+      console.error('Missing class ID or teacher ID');
     }
-    this.addStudent(data);
   }
 
   onCloseClick(): void {

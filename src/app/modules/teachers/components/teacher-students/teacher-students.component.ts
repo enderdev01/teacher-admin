@@ -38,34 +38,33 @@ export class TeacherStudentsComponent implements OnInit {
   private subscription: Subscription = new Subscription();
   classId: string | null = null;
   list_students: any;
+  teacherId: string | null = null;
 
   constructor(
-    private route: ActivatedRoute, // Añadir esto
+    private route: ActivatedRoute,
     private router: Router,
     private apiService: ApiService,
     public dialog: MatDialog,
     private classDataService: ClassDataService
   ) {}
-  
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
+    this.route.params.subscribe((params) => {
       this.classId = params['classId'];
-      console.log('Received class ID:', this.classId);
-      if (this.classId) {
-        this.loadStudents();
-      } else {
-        console.error('Class ID is missing from the URL');
-      }
+      this.route.queryParams.subscribe((queryParams) => {
+        this.teacherId = queryParams['teacherId'];
+        if (this.classId && this.teacherId) {
+          this.classDataService.updateClassId(this.classId);
+          this.classDataService.updateTeacherId(this.teacherId);
+          this.loadStudents();
+        } else {
+          console.error('Class ID or Teacher ID is missing from the URL');
+        }
+      });
     });
   }
+ 
   
-  ngAfterViewInit(): void {
-    // Asigna el paginador y el ordenamiento después de que la vista se inicialice
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
-  }
-
   loadStudents(): void {
     if (!this.classId) return;
     this.apiService.getListStudents({ idClass: this.classId }).subscribe({
@@ -75,6 +74,11 @@ export class TeacherStudentsComponent implements OnInit {
       },
       error: (error) => console.error('Error fetching students:', error),
     });
+  }
+  
+  ngAfterViewInit(): void {
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
   }
   openProgressStudentModal(student: any): void {
     this.dialog.open(ProgressStudentModalComponent, {
@@ -120,13 +124,21 @@ export class TeacherStudentsComponent implements OnInit {
     throw new Error('Method not implemented.');
   }
   openAddExistingStudentModal(): void {
-    this.dialog
-      .open(AddExistingStudentModalComponent, { width: '40vw', height: 'auto' })
-      .afterClosed()
-      .subscribe(() => {
-        this.loadStudents();
-      });
+    console.log('Opening Add Existing Student Modal with classId:', this.classId);  
+    if (this.classId !== null) {
+      this.classDataService.updateClassId(this.classId); // Usa el método correcto
+      this.dialog
+        .open(AddExistingStudentModalComponent, { width: '40vw', height: 'auto' })
+        .afterClosed()
+        .subscribe(() => {
+          this.loadStudents();
+        });
+    } else {
+      console.error('Class ID is missing when trying to open Add Existing Student Modal');
+    }
   }
+  
+  
 
   openAddNewStudentModal(): void {
     if (this.classId !== null) {

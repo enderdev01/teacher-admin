@@ -5,20 +5,19 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root'
 })
 export class ClassDataService {
-  private classDetailsSource = new BehaviorSubject<any>(null);
-  currentClassDetails = this.classDetailsSource.asObservable();
-
   private classIdSource = new BehaviorSubject<string | null>(null);
   currentClassId = this.classIdSource.asObservable();
-  http: any;
+
+  private teacherIdSource = new BehaviorSubject<string | null>(null);
+  currentTeacherId = this.teacherIdSource.asObservable();
 
   constructor() {}
 
-  updateClassDetails(details: any) {
-    this.classDetailsSource.next(details);
-  }
-
   updateClassId(classId: string | null): void {
     this.classIdSource.next(classId);
+  }
+
+  updateTeacherId(teacherId: string | null): void {
+    this.teacherIdSource.next(teacherId);
   }
 }

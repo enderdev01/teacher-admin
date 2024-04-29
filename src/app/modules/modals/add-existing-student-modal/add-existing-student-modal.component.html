@@ -1,54 +1,24 @@
 <div class="students-modal">
   <div class="modal-header">
-    <h1></h1>
     <h2>Students</h2>
-    <button class="close-button">&times;</button>
   </div>
   <table class="students-table">
     <thead>
       <tr>
-        <th
-        style="border-radius: 10px 0 0 10px"  
-        ><input type="checkbox"></th>
-        <th>Name</th>
-        <th
-        style="border-radius: 0 10px 10px 0"
-        >Lastname</th>
+        <th style="border-radius: 10px 0 0 10px">
+          <input type="checkbox" [checked]="isAllSelected()" (change)="toggleAllSelection()" [indeterminate]="selection.hasValue() && !isAllSelected()">
+        </th>
+        <th style="border-radius: 0 10px 10px 0">Name</th>
       </tr>
     </thead>
     <tbody>
-      <tr>
-        <td><input type="checkbox" name="student" value="1"></td>
-        <td>Javier A.</td>
-        <td>Lastname</td>
+      <tr *ngFor="let student of dataSource.data; let i = index">
+        <td>
+          <input type="checkbox" [checked]="selection.isSelected(student)" (change)="$event ? selection.toggle(student) : null">
+        </td>
+        <td>{{ student.name }}</td>
       </tr>
-      <tr>
-        <td><input type="checkbox" name="student" value="1"></td>
-        <td>Javier A.</td>
-        <td>Lastname</td>
-      </tr>
-      <tr>
-        <td><input type="checkbox" name="student" value="1"></td>
-        <td>Javier A.</td>
-        <td>Lastname</td>
-      </tr>
-      <tr>
-        <td><input type="checkbox" name="student" value="1"></td>
-        <td>Javier A.</td>
-        <td>Lastname</td>
-      </tr>
-      <tr>
-        <td><input type="checkbox" name="student" value="1"></td>
-        <td>Javier A.</td>
-        <td>Lastname</td>
-      </tr>
-      <tr>
-        <td><input type="checkbox" name="student" value="1"></td>
-        <td>Javier A.</td>
-        <td>Lastname</td>
-      </tr>
-      <!-- Repite las filas según sea necesario -->
     </tbody>
   </table>
-  <button class="add-existing" (click)="openAddedStudentModal() ">Add existing</button>
+  <button class="add-existing" (click)="openAddedStudentModal()">Add existing</button>
 </div>

@@ -15,16 +15,10 @@ export class ApiService {
   constructor(private http: HttpClient) {}
 
   //GET
-  public getStudents(hasClass?: string): Observable<any> {
-    let params = new HttpParams().set(
-      'teacherID',
-      sessionStorage.getItem('idTeacher') || ''
-    );
-
-    if (hasClass !== undefined) {
-      params = params.set('hasClass', hasClass);
-    }
-
+  public getStudents(classId: string, teacherId: string): Observable<any> {
+    let params = new HttpParams()
+      .set('classId', classId)
+      .set('teacherID', teacherId); // Ensure the parameter name matches the backend expectation
     return this.http.get<any>(`${this.urlApi}/students`, { params });
   }
 
@@ -36,14 +30,13 @@ export class ApiService {
     }
     return this.http.get<any>(`${this.urlApi}/classes`, { headers, params });
   }
-  
 
   public getPlanSuscription(plan_id: string): Observable<any> {
     return this.http.get<any>(
       this.urlApi + '/suscription/plans?plan_id=' + plan_id
     );
   }
-  
+
   public getTeachers(): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.get(this.urlAdminApi + '/teachers', {
@@ -61,7 +54,6 @@ export class ApiService {
       headers,
     });
   }
-
 
   public deleteAccount(data: { teacherID: string }): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
@@ -177,7 +169,7 @@ export class ApiService {
       headers,
     });
   }
-  
+
   public forgotPassword(data: any): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.urlAdminApi + '/lost_password', data, {

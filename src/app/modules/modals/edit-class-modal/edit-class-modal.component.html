@@ -1,24 +1,16 @@
 <mat-dialog-content class="edit-class-modal-content">
   <div class="modal-header">
     <h2>Edit Class</h2>
-    <!-- <button mat-icon-button mat-dialog-close>
-      <mat-icon>close</mat-icon>
-    </button> -->
   </div>
   <form class="modal-form">
     <div class="form-row">
       <mat-form-field appearance="outline" class="class-name">
         <mat-label>Edit Class Name</mat-label>
-        <input matInput placeholder="">
+        <input matInput [(ngModel)]="data.className" name="className">
       </mat-form-field>
     </div>
-    <mat-form-field appearance="outline" class="description">
-      <mat-label>Edit Short Description</mat-label>
-      <textarea matInput placeholder=""></textarea>
-    </mat-form-field>
     <div class="button-container">
       <button mat-button (click)="saveChanges()">Save Changes</button>
     </div>
-    
   </form>
 </mat-dialog-content>

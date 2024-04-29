@@ -1,18 +1,25 @@
 .students-modal {
-  width: 300px;
-  padding-left: 20px;
-  padding-right: 20px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  border: 2px solid black;
-  border-radius: 2px;
+  background-color: white;
+  width: 90%;
+  height: auto;
+  margin: 5% auto;
+  padding: 20px;
 }
 
 .modal-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;margin-left: 10px;
-  margin-bottom: 10px;
+  justify-content: center; /* Centra horizontalmente */
+  align-items: center; /* Centra verticalmente */
+  margin-bottom: 20px;
+
+  h2 {
+    display: flex;
+    color: #545fdf;
+    font-size: 30px;
+    font-weight: bold;
+    align-self: center;
+    margin-top: -10px;
+  }
 }
 
 .close-button {
@@ -36,7 +43,7 @@
 }
 
 .students-table th {
-  background-color: #545FDF;
+  background-color: #545fdf;
   color: white;
   white-space: nowrap;
 }
@@ -46,7 +53,7 @@
 }
 
 .add-existing {
-  background-color: #4BBF90;
+  background-color: #4bbf90;
   color: black;
   display: flex;
   flex-direction: column;
@@ -58,7 +65,7 @@
   align-content: center;
   justify-content: center;
   margin-top: 20px;
-  margin-left: auto;   /* Margen automático a la izquierda */
-  margin-right: auto;  /* Margen automático a la derecha */
+  margin-left: auto; /* Margen automático a la izquierda */
+  margin-right: auto; /* Margen automático a la derecha */
   width: 50%;
 }
