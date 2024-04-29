@@ -4,6 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
+import { Router } from '@angular/router';
 import { AddNewStudentModalComponent } from 'src/app/modules/modals/add-new-student-modal/add-new-student-modal.component';
 import { EditStudentModalComponent } from 'src/app/modules/modals/edit-student-modal/edit-student-modal.component';
 import { EditTeacherModalComponent } from 'src/app/modules/modals/edit-teacher-modal/edit-teacher-modal.component';
@@ -16,7 +17,6 @@ import { ApiService } from 'src/app/service/api.service';
   styleUrls: ['./teacher-main.component.scss'],
 })
 export class TeacherMainComponent implements OnInit {
-  
   displayedColumns: string[] = [
     'checkbox',
     'fullName',
@@ -34,36 +34,45 @@ export class TeacherMainComponent implements OnInit {
   selection = new SelectionModel<any>(true, []);
   dataSource = new MatTableDataSource<any>([]);
 
-
-  constructor(public dialog: MatDialog, private apiService: ApiService) {}
+  constructor(
+    public dialog: MatDialog,
+    private router: Router,
+    private apiService: ApiService
+  ) {}
 
   ngOnInit(): void {
     this.loadTeachers();
   }
 
+  navigateToClassDetail(id: string) {
+    console.log('Navigating with teacher ID:', id);
+    if (id) {
+      // this.router.navigate([`/teachers/classes/${id}`]);
+    } else {
+      console.error('Teacher ID is undefined');
+    }
+  }
+  
   loadTeachers() {
     this.apiService.getTeachers().subscribe({
       next: (teachers) => {
         const mappedTeachers = teachers.map((teacher: any) => ({
           id: teacher.id,
           fullName: `${teacher.name} ${teacher.lastname}`,
-          subscriptionName: teacher.subscription_name || 'No especificado', // Valor por defecto si es null
+          subscriptionName: teacher.subscription_name || 'No especificado',
           classCount: teacher.lstclasses,
           studentCount: teacher.lst_students,
-          lastConnection: 'No disponible' // Valor por defecto
+          lastConnection: 'No disponible',
         }));
-        console.log("Respuesta de la API:", mappedTeachers);
         this.dataSource.data = mappedTeachers;
         this.dataSource.sort = this.sort;
         this.dataSource.paginator = this.paginator;
       },
       error: (error) => {
-        console.error("Error al cargar los profesores:", error);
-      }
+        console.error('Error al cargar los profesores:', error);
+      },
     });
   }
-  
-  
 
   openModal() {
     const dialogRef = this.dialog.open(AddNewStudentModalComponent, {

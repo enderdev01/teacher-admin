@@ -1,100 +1,75 @@
+<head>
+  ...
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
 <div class="main">
   <div class="top">
+    <div class="title">
+    </div>
     <mat-form-field appearance="outline" class="search-bar">
-      <mat-icon matPrefix>search</mat-icon>
-      <input matInput placeholder="Search">
+      <mat-icon matPrefix>
+        <img class="search-icon" src="../assets/img/search.svg"/>
+      </mat-icon>
+      <input matInput placeholder="Search" [(ngModel)]="searchQuery" (input)="filterClasses(searchQuery)" />
     </mat-form-field>
     <mat-form-field appearance="outline" class="filter">
       <mat-label>Filter by</mat-label>
-      <mat-select>
-        <mat-option value="option1">Option 1</mat-option>
-        <mat-option value="option2">Option 2</mat-option>
-        <mat-option value="option3">Option 3</mat-option>
+      <mat-select [(ngModel)]="selectedFilter" (selectionChange)="filterClasses(searchQuery)">
+        <mat-option value="UM">Macaws</mat-option>
+        <mat-option value="UP">Parrots</mat-option>
       </mat-select>
     </mat-form-field>
-    <div class="return">
-      <button mat-button class="btnreturn" routerLink="/main/teachers">
-        Return
-        <img
-          class="imgbtn"
-          src="../assets/img/Return icon.svg"
-          width="40px"
-          height="52px"
-        />
-      </button>
-    </div>
   </div>
-  <div class="down">
-    <div class="classes-container">
-      <div class="classes">
-        <h1>Class 01</h1>
-        <img src="../assets/img/teach.png" width="100px" />
-        <div class="buttons">
-          <button mat-button routerLink="../students">
-            <div class="button-container">
-              <img
-                src="../assets/img/Content icon.svg"
-                class="content-icon"
-                width="20"
-                height="20"
-              />
-              <p>Progress</p>
-            </div>
-          </button>
-          <button mat-button [matMenuTriggerFor]="settings" class="stng-btn">
-            <div class="button-container">
-              <img
-                src="../assets/img/Settings icon withe.svg"
-                class="content-icon"
-                width="20"
-                height="20"
-              />
-              <p>Settings</p>
-            </div>
-          </button>
-          <mat-menu mat-menu #settings="matMenu" class="matConfig">
-            <div class="div-menu">
-              <button  class="edit-button" (click)="openEditModal(clase)">
-                <div class="menu-container">
-                  <img
-                    src="../assets/img/Edit icon.svg"
-                    class="content-icon"
-                    width="20"
-                    height="20"
-                  />
-                  <p>Edit</p>
-                </div>
-              </button>
-              <button m class="delete-button">
-                <div class="menu-container">
-                  <img
-                    src="../assets/img/Delete icon.svg"
-                    class="content-icon"
-                    width="20"
-                    height="20"
-                  />
-                  <p>Delete</p>
-                </div>
-              </button>
-              <button  class="credentials-button">
-                <div class="menu-container">
-                  <img
-                    src="../assets/img/upload.svg"
-                    class="content-icon"
-                    width="20"
-                    height="20"
-                  />
-                  <p>Credentials</p>
-                </div>
-              </button>
-  
-            </div>
-            
-          </mat-menu>
-        </div>
+</div>
+
+<div *ngIf="filteredClasses.length; else noClassesTemplate" class="down">
+  <div class="classes-container">
+    <div *ngFor="let clase of filteredClasses" class="classes" (click)="navigateToProgress(clase.id)">
+      <h1>{{ clase.className }}</h1>
+      <img src="{{ clase.imageUrl || '../assets/img/teach.png' }}" width="100px" />
+      <div class="buttons" (click)="$event.stopPropagation()">
+        <button mat-button (click)="navigateToProgress(clase.id)">
+          <div class="button-container">
+            <img src="../assets/img/Content icon.svg" class="content-icon" width="20" height="20" />
+            <p>Progress</p>
+          </div>
+        </button>
+        <button mat-button [matMenuTriggerFor]="menu" class="stng-btn">
+          <div class="button-container">
+            <img src="../assets/img/Settings icon withe.svg" class="content-icon" width="20" height="20" />
+            <p>Settings</p>
+          </div>
+        </button>
+        <mat-menu #menu="matMenu" class="matConfig">
+          <div class="div-menu">
+            <button mat-menu-item class="edit-button" (click)="openEditClassModal(clase); $event.stopPropagation()">
+              <div class="menu-container">
+                <img src="../assets/img/Edit icon.svg" class="content-icon" width="20" height="20" />
+                <p>Edit</p>
+              </div>
+            </button>
+            <button mat-menu-item class="delete-button" (click)="deleteClass(clase.id); $event.stopPropagation()">
+              <div class="menu-container">
+                <img src="../assets/img/Delete icon.svg" class="content-icon" width="20" height="20" />
+                <p>Delete</p>
+              </div>
+            </button>
+            <button mat-menu-item class="credentials-button" (click)="descargarPDF(clase.id); $event.stopPropagation()">
+              <div class="menu-container">
+                <img src="../assets/img/upload.svg" class="content-icon" width="20" height="20" />
+                <p>Credentials</p>
+              </div>
+            </button>
+          </div>
+        </mat-menu>
       </div>
-  
-      
     </div>
   </div>
 </div>
+
+
+<ng-template #noClassesTemplate>
+  <div class="no-classes">
+    <h2>No classes have been created yet.</h2>
+  </div>
+</ng-template>

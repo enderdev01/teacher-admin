@@ -27,6 +27,10 @@ import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ForgotPasswordComponent } from './modules/modals/forgot-password/forgot-password.component';
 import { MainModule } from './modules/main/main.module';
+import { ChangeTeacherPasswordComponent } from './modules/modals/change-teacher-password/change-teacher-password.component';
+import { CancelSuscriptionComponent } from './modules/modals/cancel-suscription/cancel-suscription.component';
+import { DeleteAccountComponent } from './modules/modals/delete-account/delete-account.component';
+import { AddNewStudentClassesComponent } from './modules/modals/add-new-student-classes/add-new-student-classes.component';
 
 @NgModule({
   declarations: [
@@ -42,6 +46,10 @@ import { MainModule } from './modules/main/main.module';
     EditClassModalComponent,
     VideoModalComponent,
     MoreUnitsModalComponent,
+    ChangeTeacherPasswordComponent,
+    CancelSuscriptionComponent,
+    DeleteAccountComponent,
+    AddNewStudentClassesComponent,
     AddNewTeacherModalComponent,
     ProgressStudentModalComponent,
     EditClassModalComponent,

@@ -1,56 +1,59 @@
 .title {
   font-size: 42px;
-  color: #867396;
-  margin-left: 100px;
+  width: 100%;
+  display: flex;
+  color: #545fdf;
   margin-top: 35px;
+  font-weight: bold;
   margin-bottom: 25px;
   align-self: flex-start;
 }
 
 .main {
   display: flex;
-  position: relative;
-  width: 70%;
-  justify-content: space-between;
+  width: 100%;
 
   .content {
     display: flex;
+    width: 100%;
     flex-direction: column;
     align-items: center;
-    flex-basis: 60%;
+    flex-basis: 100%;
 
     .top {
       display: flex;
+      flex-direction: row;
       gap: 20px;
       width: 100%;
-      margin-left: 55px;
 
       .account {
         display: flex;
+        width: 50%;
         flex-direction: column;
         align-items: center;
 
         .title-account {
-          margin-left: 10px;
-          margin-right: 475px;
-          margin-bottom: 0px;
-          color: black;
+          font-weight: bold;
+          display: flex;
+          width: auto;
+          padding-left: 15px;
+          align-self: flex-start;
         }
         .card-account {
-          width: 545px;
-          height: 400px;
+          width: 87%;
+          height: auto;
+          padding: 21px;
           border-radius: 10px;
           display: flex;
-          color: black;
           background-color: white;
           flex-direction: column;
           align-items: center;
-          border: 2px solid #867396;
+          border: 2px solid rgba(84, 95, 223, 1);
 
-          .mail {
-            margin-top: 30px;
-            margin-left: 0px;
-            margin-right: 420px;
+          .mail,
+          .pass {
+            align-self: flex-start;
+            font-weight: bold;
             margin-bottom: 0px;
           }
 
@@ -58,11 +61,13 @@
             display: flex;
             flex-direction: column;
             margin-bottom: 10px;
+            width: 100%; /* Asume que quieres que ocupe todo el ancho del contenedor padre */
+
             .custom-input {
-              width: 450px;
+              width: auto; /* 450px es el 90% de 500px, adaptado del ejemplo anterior */
               height: 60px;
               padding: 0 12px;
-              font-size: 16px;
+              font-size: 16px; /* Considera usar 'em' o 'rem' para tamaños de fuente responsivos */
               border: 2px solid #ced4da;
               border-radius: 4px;
               outline: none;
@@ -71,17 +76,11 @@
               border-color: rgba(84, 95, 223, 1);
             }
           }
-          .pass {
-            margin-top: 1px;
-            margin-left: 0px;
-            margin-right: 370px;
-            margin-bottom: 0px;
-          }
           .changebtn {
             margin-top: 25px;
             margin-bottom: 9px;
-            background-color: #867396;
-            width: 478px;
+            background-color: rgba(84, 95, 223, 1);
+            width: 100%;
             color: white;
             border: 2px solid black;
             border-radius: 10px;
@@ -89,9 +88,8 @@
           }
 
           .deletebtn {
-            margin-bottom: 9px;
-            background-color: #DDDFF4;
-            width: 478px;
+            background-color: rgba(221, 223, 244, 1);
+            width: 100%;
             border: 2px solid black;
             border-radius: 10px;
             height: 43px;
@@ -102,100 +100,151 @@
 
     .subscription {
       display: flex;
+      width: 50%;
       flex-direction: column;
       align-items: center;
       .title-sub {
-        margin-right: 460px;
-        margin-bottom: 0px;
-        color: black;
+        font-weight: bold;
+        display: flex;
+        padding-left: 15px;
+        width: auto;
+        align-self: flex-start;
       }
       .sub-container {
-        width: 545px;
+        width: 87%;
         height: auto;
-        padding: 20px;
+        padding: 21px;
         border-radius: 10px;
         display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: center;
-        color: black;
-        border: 2px solid #f29446;
         background-color: white;
+        flex-direction: column;
+        align-items: center;
+        border: 2px solid #f29446;
+        .topsub {
+          display: flex;
+          width: auto;
+          flex-direction: row;
+          gap: 30px;
+        }
         .tipesub {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
           border: 2px solid black;
           border-radius: 10px;
-          width: 220px;
-          margin-left: 35px;
-          height: 222px;
-          align-self: flex-start;
-        }
-        .img-container {
-          align-self: flex-end;
-          margin-top: -210px;
-          margin-right: 60px;
-          img {
-            max-width: 171px;
-            height: 171px;
-            align-self: center;
-            align-self: flex-end;
+          width: auto;
+          height: 90%;
+          .contentSub {
+            display: flex;
+            width: auto;
+            height: auto;
+            align-items: center;
+            flex-direction: column;
+            .namePlan {
+              width: 80%;
+              height: auto;
+              font-size: 40px;
+              line-height: 1.2;
+              text-align: center;
+              overflow: hidden;
+              max-lines: 2;
+              text-overflow: ellipsis;
+            }
+            .btnPlan {
+              background-color: black;
+              font-size: 20px;
+              width: 80%;
+              color: white;
+              border: 2px solid white;
+              border-radius: 10px;
+              text-align: center;
+              overflow: hidden;
+              max-lines: 2;
+              text-overflow: ellipsis;
+            }
           }
         }
+
+        .subscription-chart {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .cake {
+          flex-grow: 1;
+        }
+        .ngx-charts {
+          padding-right: 0; /* Reduce el padding a la derecha del gráfico, si es posible */
+        }
+        .ngx-charts .legend {
+          padding-left: 10px; /* Ajusta según sea necesario */
+        }
+        .custom-pie-chart {
+          overflow: hidden; /* Esto es para asegurar que los bordes del gráfico respeten el border-radius */
+        }
         .porcent {
+          margin-top: -10px;
           font-size: 22px;
         }
-        .upgradebtn {
-          margin-top: 8px;
-          margin-bottom: 9px;
-          background-color: rgba(242, 148, 70, 1);
-          width: 478px;
-          color: white;
-          border: 2px solid black;
-          border-radius: 10px;
-          height: 43px;
-        }
 
-        .cancelbtn {
-          margin-bottom: 17px;
-          background-color: rgba(235, 207, 199, 1);
-          width: 478px;
-          border: 2px solid black;
-          border-radius: 10px;
-          height: 43px;
+        .container {
+          display: flex;
+          width: 100%;
+          height: auto;
+          flex-direction: column;
+          justify-content: flex-end;
+          .upgradebtn {
+            background-color: rgba(242, 148, 70, 1);
+            width: 100%;
+            color: white;
+            border: 2px solid black;
+            border-radius: 10px;
+            height: 43px;
+            margin-bottom: 9px;
+          }
+          .cancelbtn {
+            background-color: rgba(235, 207, 199, 1);
+            width: 100%;
+            border: 2px solid black;
+            border-radius: 10px;
+            height: 43px;
+          }
         }
       }
     }
 
     .down {
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      width: 1175px;
+      width: 97%;
+      display: flex;
+      background-color: #545fdf;
+      flex-direction: row;
+      display: flex;
       border-radius: 10px;
-      height: 360px;
-      color: black;
       margin-top: 23px;
-      margin-left: 40px;
-      margin-right: 54px;
-      background-color: #86739640;
+      background-color: rgba(156, 207, 229, 0.2);
 
-      .name {
-        margin-top: 21px;
-        margin-bottom: 1px;
-        margin-left: 82px;
+      .part {
+        padding: 40px;
+        width: 50%;
       }
-
+      .name,
       .info {
-        margin-top: 1px;
-        margin-left: 82px;
-        margin-bottom: 1px;
+        display: flex;
+        align-self: flex-start;
+        font-weight: bold;
       }
 
       .custom-input {
-        width: 510px;
+        display: flex;
+        align-self: flex-start;
+        width: 100%;
         height: 60px;
-        margin-left: 82px;
         font-size: 16px;
-        padding-left: 10px;
-        border: 1px solid #ced4da;
+        background-color: white;
+        border: 2px solid #ced4da;
         border-radius: 4px;
       }
 
@@ -208,20 +257,369 @@
       }
     }
   }
+}
 
-  .left {
-    flex-grow: 1;
-    max-width: 393px;
-    height: 700px;
-    margin-bottom: 88px;
-    align-self: flex-end;
-    order: 2;
-    .square {
-      width: 393px;
-      height: 700px;
+//view details
+.details {
+  width: auto;
+  display: flex;
+  flex-direction: column;
+  background-color: #f29446;
+  margin: auto;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  margin-top: -8px;
+  margin-bottom: -8px;
+  padding: 20px;
+  border: 2px solid black;
+  border-radius: 2px;
+  text-align: center; /* Centra el texto horizontalmente */
+}
+
+@media (max-width: 1440px) {
+  .title {
+    font-size: 42px;
+    width: 100%;
+    display: flex;
+    color: #545fdf;
+    margin-top: 35px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    align-self: flex-start;
+    padding-left: 15px;
+  }
+
+  .top {
+    width: 99% !important;
+  }
+  .account {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .title-account {
+      font-weight: bold;
+      display: flex;
+      width: auto;
+      align-self: flex-start;
+    }
+    .card-account {
+      width: auto;
+      height: 100%;
+      padding: 21px;
       border-radius: 10px;
-      background-color: transparent;
+      display: flex;
+      background-color: white;
+      flex-direction: column;
+      align-items: center;
+      border: 2px solid rgba(84, 95, 223, 1);
+
+      .mail {
+        margin-left: 0px;
+        margin-right: 420px;
+        margin-bottom: 0px;
+      }
+
+      .custom-input-container {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 10px;
+        .custom-input {
+          width: 450px;
+          height: 60px;
+          padding: 0 12px;
+          font-size: 16px;
+          border: 2px solid #ced4da;
+          border-radius: 4px;
+          outline: none;
+        }
+        .custom-input:focus {
+          border-color: rgba(84, 95, 223, 1);
+        }
+      }
+      .pass {
+        margin-top: 1px;
+        margin-left: 0px;
+        margin-right: 370px;
+        margin-bottom: 0px;
+      }
+      .changebtn {
+        margin-top: 25px;
+        margin-bottom: 9px;
+        background-color: rgba(84, 95, 223, 1);
+        width: 478px;
+        color: white;
+        border: 2px solid black;
+        border-radius: 10px;
+        height: 43px;
+      }
+
+      .topsub{
+        margin-bottom: 10px !important;
+      }
+      .deletebtn {
+        background-color: rgba(221, 223, 244, 1);
+        width: 478px;
+        border: 2px solid black;
+        border-radius: 10px;
+        height: 43px;
+      }
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+  .title {
+    font-size: 38px;
+    color: #545fdf;
+    width: 70% !important;
+    margin-left: 35px !important;
+    margin-top: 35px;
+    margin-bottom: -5px !important;
+    align-self: flex-start;
+  }
+  .title-sub,
+  .title-account {
+    font-weight: bold;
+    display: flex;
+    padding-left: 0px !important;
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .top {
+    display: flex;
+    flex-direction: row !important;
+    align-content: space-between;
+    gap: 20px;
+    width: 85% !important;
+    padding: 40px;
+    .sub-container {
+      display: flex;
+      justify-content: center !important;
+      align-items: center !important;
+      width: 100%;
+    }
+    .topsub {
+      margin-left: 0px !important;
+      display: flex;
+      width: 100% !important;
+      flex-direction: row;
+      margin-bottom: 19px !important;
+      justify-content: center !important;
+      align-self: center !important;
+      gap: 10px !important;
+    }
+    .tipesub {
+      display: none !important;
+      flex-direction: column;
+      justify-content: center;
+      align-self: center !important;
       border: 2px solid black;
+      border-radius: 10px;
+      width: 100% !important;
+      height: 90% !important;
+      .contentSub {
+        display: flex;
+        width: auto;
+        height: auto;
+        align-items: center;
+        flex-direction: column;
+        .namePlan {
+          width: 60% !important;
+          height: auto;
+          font-size: 40px;
+          line-height: 1.2;
+          text-align: center;
+          overflow: hidden;
+          max-lines: 2;
+          text-overflow: ellipsis;
+        }
+        .btnPlan {
+          background-color: black;
+          font-size: 12px !important;
+          width: 60% !important;
+          color: white;
+          border: 2px solid white;
+          border-radius: 10px;
+          text-align: center;
+          overflow: hidden;
+          max-lines: 2;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+    .subscription-chart {
+      display: flex;
+      margin-top: -20px !important;
+      width: 80% !important;
+      height: auto !important;
+      flex-direction: column;
+      align-items: center;
+      align-self: center !important;
+    }
+    .cake {
+      flex-grow: 1;
+    }
+    .ngx-charts {
+      padding-right: 0; /* Reduce el padding a la derecha del gráfico, si es posible */
+    }
+    .ngx-charts .legend {
+      padding-left: 10px; /* Ajusta según sea necesario */
+    }
+    .custom-pie-chart {
+      overflow: hidden; /* Esto es para asegurar que los bordes del gráfico respeten el border-radius */
+    }
+    .porcent {
+      margin-top: -10px;
+      font-size: 22px;
+    }
+  }
+  .down {
+    flex-direction: row;
+    align-items: center;
+    width: 80% !important;
+    display: flex;
+    padding: 20px !important;
+    margin-left: 80px !important;
+    margin-right: 80px !important;
+    border-radius: 10px;
+    height: auto;
+    margin-top: -12px !important;
+    background-color: rgba(156, 207, 229, 0.2);
+    .part {
+      padding: 20px !important;
+      width: 50%;
+      margin-top: -10px !important;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 38px;
+    color: #545fdf;
+    width: 70% !important;
+    margin-left: 15px !important;
+    margin-top: 35px;
+    margin-bottom: 10px !important;
+    align-self: flex-start;
+  }
+  .title-sub,
+  .title-account {
+    font-weight: bold;
+    display: flex;
+    margin-left: -10px !important;
+    padding-left: 0px !important;
+    width: auto;
+    align-self: flex-start;
+  }
+
+  .top {
+    display: flex;
+    flex-direction: row !important;
+    align-content: space-between;
+    gap: 20px;
+    width: 85% !important;
+    padding: 20px !important;
+
+    .sub-container {
+      display: flex;
+      justify-content: center !important;
+      align-items: center !important;
+      width: 100%;
+    }
+    .topsub {
+      margin-left: 0px !important;
+      display: flex;
+      width: 100% !important;
+      flex-direction: row;
+      margin-bottom: 20px !important;
+      justify-content: center !important;
+      align-self: center !important;
+      gap: 10px !important;
+    }
+    .tipesub {
+      display: none !important;
+      flex-direction: column;
+      justify-content: center;
+      align-self: center !important;
+      border: 2px solid black;
+      border-radius: 10px;
+      width: 100% !important;
+      height: 90% !important;
+      .contentSub {
+        display: flex;
+        width: auto;
+        height: auto;
+        align-items: center;
+        flex-direction: column;
+        .namePlan {
+          width: 60% !important;
+          height: auto;
+          font-size: 40px;
+          line-height: 1.2;
+          text-align: center;
+          overflow: hidden;
+          max-lines: 2;
+          text-overflow: ellipsis;
+        }
+        .btnPlan {
+          background-color: black;
+          font-size: 12px !important;
+          width: 60% !important;
+          color: white;
+          border: 2px solid white;
+          border-radius: 10px;
+          text-align: center;
+          overflow: hidden;
+          max-lines: 2;
+          text-overflow: ellipsis;
+        }
+      }
+    }
+    .subscription-chart {
+      display: flex;
+      margin-top: -20px !important;
+      width: 80% !important;
+      height: auto !important;
+      flex-direction: column;
+      align-items: center;
+      align-self: center !important;
+    }
+    .cake {
+      flex-grow: 1;
+    }
+    .ngx-charts {
+      padding-right: 0; /* Reduce el padding a la derecha del gráfico, si es posible */
+    }
+    .ngx-charts .legend {
+      padding-left: 10px; /* Ajusta según sea necesario */
+    }
+    .custom-pie-chart {
+      overflow: hidden; /* Esto es para asegurar que los bordes del gráfico respeten el border-radius */
+    }
+    .porcent {
+      margin-top: -10px;
+      font-size: 18px !important;
+    }
+  }
+  .down {
+    flex-direction: row;
+    align-items: center;
+    width: 92% !important;
+    display: flex;
+    padding: 0px !important;
+    border-radius: 10px;
+    height: 100% !important;
+    margin-right: 60px !important;
+    margin-top: 10px !important;
+    background-color: rgba(156, 207, 229, 0.2);
+    .part {
+      padding: 20px !important;
+      margin-bottom: 40px !important;
+      width: 50%;
     }
   }
 }

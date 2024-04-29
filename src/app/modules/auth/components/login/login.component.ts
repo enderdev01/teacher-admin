@@ -37,7 +37,7 @@ export class LoginComponent implements OnInit {
         sessionStorage.setItem('token', loginResponse.token); // Save the token from the login response
         this.apiService.ping({}, loginResponse.token).subscribe((pingResponse) => {
           if (pingResponse.email_verified) {
-            this.router.navigate(['/teachers']);
+            this.router.navigate(['/main/teachers']);
             console.log("login")
           } else {
             this.openVerifyAccountModal();

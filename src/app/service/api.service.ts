@@ -28,13 +28,15 @@ export class ApiService {
     return this.http.get<any>(`${this.urlApi}/students`, { params });
   }
 
-  public getClasses(): Observable<any> {
-    const teacherID = sessionStorage.getItem('idTeacher');
-    const headers = new HttpHeaders().set('accept', 'application/json');
-    const params = new HttpParams().set('teacherID', teacherID || '');
-
+  public getClasses(teacherId: string): Observable<any> {
+    const headers = new HttpHeaders().set('Accept', 'application/json');
+    let params = new HttpParams();
+    if (teacherId) {
+      params = params.set('teacherID', teacherId);
+    }
     return this.http.get<any>(`${this.urlApi}/classes`, { headers, params });
   }
+  
 
   public getPlanSuscription(plan_id: string): Observable<any> {
     return this.http.get<any>(

@@ -17,7 +17,7 @@ const routes: Routes = [
       {
         path: 'teachers',
         loadChildren: () => import('../teachers/teachers.module').then(m => m.TeachersModule),
-      },
+      }
     ],
   },
 

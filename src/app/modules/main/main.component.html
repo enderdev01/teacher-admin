@@ -3,18 +3,18 @@
     <div class="left-container">
       <div class="profile-container">
         <img src="../assets/img/log.png" alt="Perfil" class="profile-icon" />
-        <button class="profile-btn" mat-button routerLink="/main/profile">
+        <button class="profile-btn" mat-button routerLink="profile">
           Profile
         </button>
       </div>
       <div class="menu-container">
-        <button class="classes-btn" mat-button routerLink="content">
+        <button class="students-btn" mat-button (click)="navigate('/main/teachers')">
           <img src="../assets/img/Classes.svg" />
-          Content
-        </button>
-        <button class="students-btn" mat-button (click)="navigate('/teachers')">
-          <img src="../assets/img/students.svg" />
           Teachers
+        </button>
+        <button class="classes-btn" mat-button routerLink="content">
+          <img src="../assets/img/Content.svg" />
+          Content
         </button>
       </div>
       <div class="menu-container">

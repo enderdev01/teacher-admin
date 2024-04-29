@@ -1,0 +1,137 @@
+.modal {
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+  
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      color: #545FDF;
+  
+      h2 {
+        display: flex;
+        color: #545fdf;
+        font-size: 30px;
+        font-weight: bold;
+        align-self: center;
+        margin-top: 20px;
+        margin-bottom: 10px;
+      }
+      .close-button {
+        background: none;
+        border: none;
+        margin-top: 20px !important;
+        margin-bottom: 20px;
+        color: white;
+        font-size: 10px;
+        cursor: pointer;
+      }
+    }
+  
+    .modal-tabs {
+      display: flex;
+      border-bottom: 1px solid black;
+  
+      .tab-button {
+        flex: 1;
+        padding-bottom: -10px;
+        text-align: center;
+        background: none;
+        font-size: 20px;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s ease;
+  
+        &.active {
+          border-bottom-color: #333FC8;
+          color:black;
+        }
+  
+        &:hover {
+          background-color: #f9f9f9;
+        }
+      }
+    }
+  
+    .modal-body {
+      padding: 16px;
+  
+      label {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+  
+      textarea {
+        width: 98%;
+        height: 300px;
+        padding: 8px;
+        border: 1px solid black;
+        border-radius: 4px;
+        resize: none;
+        min-height: 150px;
+      }
+    }
+  
+    .modal-footer {
+      margin-top: -12px;
+      padding: 16px;
+      text-align: center;
+      display: flex; /* Asegura un layout flexible */
+      justify-content: center; /* Centra horizontalmente el contenido dentro de .modal-footer */
+      align-items: center; /* Centra verticalmente el contenido dentro de .modal-footer */
+  
+      .add-button {
+        display: flex;
+        flex-direction: row;
+        height: 40px;
+        align-items: center; /* Alinea los ítems al centro verticalmente dentro del botón */
+        justify-content: center; /* Centra el contenido textual horizontalmente dentro del botón */
+        font-weight: bold;
+        font-size: 20px;
+        width: 200px;
+        background-color: #4BBF90;
+        border: 2px solid #000000;
+        color: #000000;
+        cursor: pointer;
+        transition: background-color 0.3s ease; /* Suaviza la transición del color de fondo */
+  
+        &:hover {
+          background-color: #397f70; /* Cambio de color al pasar el cursor */
+        }
+      }
+  }
+  
+  }
+  
+  @media (max-width: 768px) {
+    textarea {
+      width: 98%;
+      height: 200px !important;
+      padding: 8px;
+      border: 1px solid black;
+      border-radius: 4px;
+      resize: none;
+      min-height: 150px;
+    }
+  
+  
+  }
+  
+  @media (max-width: 1024px) {
+    textarea {
+      width: 98%;
+      height: 250px !important;
+      padding: 8px;
+      border: 1px solid black;
+      border-radius: 4px;
+      resize: none;
+      min-height: 150px;
+    }
+  }

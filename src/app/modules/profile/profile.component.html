@@ -9,58 +9,70 @@
           <h1 class="mail">Email</h1>
           <div class="custom-input-container">
             <input
-              id="email"
+              [(ngModel)]="teacherData.email"
               class="custom-password"
               type="email"
               placeholder="Email"
               class="custom-input"
+              name="email"
+              autocomplete="off"
+              disabled="true"
             />
           </div>
           <h1 class="pass">Password</h1>
           <div class="custom-input-container">
             <input
+              [(ngModel)]="teacherData.password"
+              disabled="true"
               id="password"
               type="password"
               placeholder="Password"
               class="custom-input"
+              autocomplete="off"
             />
           </div>
-          <button class="changebtn" mat-button>Change password</button>
-          <button class="deletebtn" mat-button>Delete Account</button>
+          <button
+            class="changebtn"
+            mat-button
+            (click)="openChangePasswordModal()"
+          >
+            Change password
+          </button>
+          <button class="deletebtn" mat-button (click)="deleteAccount()">
+            Delete Account
+          </button>
         </div>
       </div>
 
-      <div class="subscription">
-        <h1 class="title-sub">Subscription</h1>
-        <div class="sub-container">
-          <div class="tipesub"></div>
-          <div class="img-container">
-            <img src="../assets/img/circleorange.svg" class="pastel" />
-            <h1 class="porcent">% Seats avaiable</h1>
-          </div>
-          <button class="upgradebtn" mat-button>Upgrade subscription</button>
-          <button class="cancelbtn" mat-button>Cancel subscription</button>
-        </div>
-      </div>
+
     </div>
 
     <div class="down">
-      <h1 class="name">Name</h1>
-      <div class="custom-input-container">
-        <input type="text" placeholder="Name" class="custom-input" />
+      <div class="part">
+        <h1 class="name">Name</h1>
+        <div class="custom-input-container">
+          <input
+            [(ngModel)]="teacherData.name"
+            type="text"
+            placeholder="Name"
+            class="custom-input"
+            disabled="true"
+          />
+        </div>
       </div>
-      <h1 class="info">Info</h1>
-      <div class="custom-input-container">
-        <input type="text" placeholder="Info" class="custom-input" />
-      </div>
-      <h1 class="info">Info</h1>
-      <div class="custom-input-container-end">
-        <input type="text" placeholder="Info" class="custom-input" />
+
+      <div class="part">
+        <h1 class="info">Last Name</h1>
+        <div class="custom-input-container">
+          <input
+            [(ngModel)]="teacherData.lastname"
+            type="text"
+            placeholder="Info"
+            class="custom-input"
+            disabled="true"
+          />
+        </div>
       </div>
     </div>
-  </div>
-
-  <div class="left">
-    <div class="square"></div>
   </div>
 </div>
