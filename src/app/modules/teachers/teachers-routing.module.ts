@@ -8,7 +8,7 @@ import { TeachersComponent } from './teachers.component';
 const routes: Routes = [
   {
     path: '',
-    component: TeachersComponent,
+    component: TeacherMainComponent,
   },
   {
     path: 'classes/:id',

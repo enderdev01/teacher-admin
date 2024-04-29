@@ -47,12 +47,12 @@ export class TeacherMainComponent implements OnInit {
   navigateToClassDetail(id: string) {
     console.log('Navigating with teacher ID:', id);
     if (id) {
-      // this.router.navigate([`/teachers/classes/${id}`]);
+      this.router.navigate([`/main/teachers/classes/${id}`]);
     } else {
       console.error('Teacher ID is undefined');
     }
   }
-  
+
   loadTeachers() {
     this.apiService.getTeachers().subscribe({
       next: (teachers) => {
