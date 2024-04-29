@@ -36,7 +36,7 @@ export class TeacherClassesComponent implements OnInit {
       }
     });
   }
-  
+
   getClasses(teacherId: string) {
     // Asumiendo que 'getClasses' espera 'teacherId' como parámetro
     this.apiService.getClasses(teacherId).subscribe({
@@ -49,10 +49,11 @@ export class TeacherClassesComponent implements OnInit {
       },
     });
   }
-  
+
 
   navigateToStudents(classId: string) {
-    this.router.navigate(['/main/teachers/students', { classId }]);
+    console.log('Navigating to students page with classId:', classId);
+    this.router.navigate([`/main/teachers/students/${classId}`]);
   }
 
   filterClasses(query: string): void {
@@ -85,12 +86,12 @@ export class TeacherClassesComponent implements OnInit {
       idClass: classData.id,
       className: classData.className,
     };
-  
+
     const dialogRef = this.dialog.open(EditClassModalComponent, {
       width: '600px',
       data: dataForModal,
     });
-  
+
     dialogRef.afterClosed().subscribe((result) => {
       if (result?.saved) {
         console.log('Los cambios se guardaron exitosamente');
@@ -100,7 +101,7 @@ export class TeacherClassesComponent implements OnInit {
       }
     });
   }
-  
+
 
   deleteClass(classId: string) {
     if (confirm('Are you sure to delete this class?')) {
