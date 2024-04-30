@@ -1,28 +1,20 @@
-
 <mat-dialog-content class="edit-class-modal-content">
-    <div class="modal-header">
-      <h2>Edit Teacher</h2>
-      <!-- <button mat-icon-button mat-dialog-close>
-        <mat-icon>close</mat-icon>
-      </button> -->
-    </div>
-    <form class="modal-form">
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="class-name">
-          <mat-label>Edit TeacherName</mat-label>
-          <input matInput placeholder="">
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="name">
-          <mat-label>Edit Teacher Class</mat-label>
-          <input matInput placeholder="">
-        </mat-form-field>
-      </div>
-      <mat-form-field appearance="outline" class="description">
-        <mat-label>Short Description</mat-label>
-        <textarea matInput placeholder=""></textarea>
+  <div class="modal-header">
+    <h2>Edit Teacher</h2>
+  </div>
+  <form class="modal-form">
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="class-name">
+        <mat-label>Edit Teacher Name</mat-label>
+        <input matInput [(ngModel)]="teacherData.name" name="nombre" placeholder="">
       </mat-form-field>
-      <div class="button-container">
-        <button mat-button (click)="saveChanges()">Save Changes</button>
-      </div>
-    </form>
-  </mat-dialog-content>
+      <mat-form-field appearance="outline" class="class-name">
+        <mat-label>Edit Teacher Lastname</mat-label>
+        <input matInput [(ngModel)]="teacherData.lastname" name="apellido" placeholder="">
+      </mat-form-field>
+    </div>
+    <div class="button-container">
+      <button mat-button (click)="saveChanges()">Save Changes</button>
+    </div>
+  </form>
+</mat-dialog-content>

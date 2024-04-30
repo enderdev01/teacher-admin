@@ -2,7 +2,7 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ApiService } from 'src/app/service/api.service';
-import { CancelSuscriptionComponent } from '../modals/cancel-suscription/cancel-suscription.component';
+// import { CancelSuscriptionComponent } from '../modals/cancel-suscription/cancel-suscription.component';
 import { ChangeTeacherPasswordComponent } from '../modals/change-teacher-password/change-teacher-password.component';
 import { DeleteAccountComponent } from '../modals/delete-account/delete-account.component';
 
@@ -68,10 +68,10 @@ export class ProfileComponent implements OnInit {
   }
 
   cancelSubscription() {
-    const dialogRef = this.dialog.open(CancelSuscriptionComponent, { width: '600px' });
-    dialogRef.afterClosed().subscribe(() => {
-      this.router.navigate(['/main']);
-    });
+    // const dialogRef = this.dialog.open(CancelSuscriptionComponent, { width: '600px' });
+    // dialogRef.afterClosed().subscribe(() => {
+    //   this.router.navigate(['/main']);
+    // });
   }
 
   deleteAccount() {

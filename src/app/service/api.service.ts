@@ -54,10 +54,53 @@ export class ApiService {
       headers,
     });
   }
+  public editTeachers(data: any): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlApi + '/teacher/edit_teacher', data, {
+      headers,
+    });
+  }
 
+  public deleteAdmin(data: { teacherID: string }): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlAdminApi + '/deleteAccount', data, {
+      headers,
+    });
+  }
+
+  //para eliminar teachers
   public deleteAccount(data: { teacherID: string }): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.urlApi + '/teacher/deleteAccount', data, {
+      headers,
+    });
+  }
+  
+  public cancelSuscription(data: { userId: string }): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(
+      this.urlApi + '/suscription/cancel-stripe-suscription',
+      data,
+      { headers }
+    );
+  }
+
+  public validateSub(data: { teacherID: string }): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlApi + '/teacher/validateSub', data, {
+      headers,
+    });
+  }
+
+  public lostPassword(data: { teacherID: string }): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlAdminApi + '/lost_password', data, {
+      headers,
+    });
+  }
+  public changePassword(data: { teacherID: string }): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlAdminApi + '/changePassword', data, {
       headers,
     });
   }

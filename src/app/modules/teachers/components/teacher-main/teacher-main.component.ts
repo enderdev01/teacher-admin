@@ -6,6 +6,7 @@ import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { Router } from '@angular/router';
 import { AddNewStudentModalComponent } from 'src/app/modules/modals/add-new-student-modal/add-new-student-modal.component';
+import { CancelSuscriptionComponent } from 'src/app/modules/modals/cancel-suscription copy/cancel-suscription.component';
 import { EditStudentModalComponent } from 'src/app/modules/modals/edit-student-modal/edit-student-modal.component';
 import { EditTeacherModalComponent } from 'src/app/modules/modals/edit-teacher-modal/edit-teacher-modal.component';
 import { ProgressStudentModalComponent } from 'src/app/modules/modals/progress-student-modal/progress-student-modal.component';
@@ -40,7 +41,6 @@ export class TeacherMainComponent implements OnInit {
     private apiService: ApiService
   ) {}
 
-  
   ngOnInit(): void {
     this.loadTeachers();
     this.dataSource.filterPredicate = (data, filter: string) => {
@@ -62,19 +62,20 @@ export class TeacherMainComponent implements OnInit {
         this.dataSource.sort = this.sort;
         this.dataSource.paginator = this.paginator;
       },
-      error: (error) => console.error('Error al cargar los profesores:', error),
+      error: (error) => {
+        console.error('Error al cargar los profesores:', error);
+      },
     });
   }
 
   applyFilter(event: Event) {
     const filterValue = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filterValue.trim().toLowerCase();
-  
+
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
   }
-  
 
   navigateToClassDetail(id: string) {
     console.log('Navigating with teacher ID:', id);
@@ -134,17 +135,43 @@ export class TeacherMainComponent implements OnInit {
       row.position + 1
     }`;
   }
-  openEditStudentModal(teacherData: any) {
+  openEditTeacherModal(teacher: any) {
     const dialogRef = this.dialog.open(EditTeacherModalComponent, {
       width: '600px',
-      data: teacherData, // Aquí pasas los datos al modal, como el estudiante a editar
+      data: teacher, // Asegúrate de que esto incluye id, name y lastname
     });
 
-    dialogRef.afterClosed().subscribe((result: { saved: any }) => {
-      console.log('El modal fue cerrado');
+    dialogRef.afterClosed().subscribe((result) => {
       if (result?.saved) {
-        console.log('Cambios guardados');
+        console.log('Changes were saved');
+        // Aquí podrías recargar los datos de los profesores si es necesario
       }
+    });
+  }
+  deleteTeacher(teacher: any) {
+    console.log('ID seleccionado para eliminar:', teacher.id);
+    const confirmDialog = this.dialog.open(CancelSuscriptionComponent, {
+      width: '600px',
+      data: { teacherId: teacher.id }, // Asegúrate de que la clave es 'teacherId'
+    });
+
+    confirmDialog.afterClosed().subscribe((result) => {
+      if (result === 'confirmed') {
+        this.performDelete(teacher.id);
+      }
+    });
+  }
+
+  performDelete(teacherId: string) {
+    this.apiService.deleteAccount({ teacherID: teacherId }).subscribe({
+      next: () => {
+        console.log('El profesor ha sido eliminado correctamente.');
+        this.loadTeachers(); // Recargar los profesores
+      },
+      error: (error) => {
+        console.error('Error al eliminar el profesor:', error);
+        alert('Error al eliminar el profesor: ' + error.message);
+      },
     });
   }
 }

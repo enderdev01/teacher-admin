@@ -1,79 +1,82 @@
 .modal {
-    display: none;
-    position: fixed;
-    z-index: 2000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.829);
-    align-items: center;
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.829);
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-class-modal-content {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+
+  .modal-header {
+    display: flex;
     justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 30px;
+
+    h2 {
+      margin-top: 20px;
+      margin-bottom: 0;
+      color: #545fdf;
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
   }
-  
-  .edit-class-modal-content {
+
+  .modal-form {
     display: flex;
     flex-direction: column;
-    padding: 24px;
-  
-    .modal-header {
+
+    .form-row {
       display: flex;
+      width: 100%;
       justify-content: space-between;
-      align-items: flex-start;
-      position: relative;
-      padding-bottom: 30px;
-  
-      h2 {
-        margin-top: 10px;
-        margin-bottom: 0;
-      }
-  
-      .close {
-        position: absolute;
-        top: 10px;
-        right: 10px;
+      margin-bottom: 10px;
+      gap: 10px;
+
+      .class-name,
+      .name {
+        flex: 1;
       }
     }
-  
-    .modal-form {
-      display: flex;
-      flex-direction: column;
-  
-      .form-row {
-        display: flex;
-        width: 100%;
-        justify-content: space-between;
-        margin-bottom: 10px;
-        gap: 10px;
-  
-        .class-name,
-        .name {
-          flex: 1;
-        }
-      }
-  
-      .description {
-  
-        mat-textarea {
-          textarea {
-            resize: none;
-            width: 100%;
-          }
-        }
-      }
-  
-      .button-container {
-        display: flex;
-        justify-content: center;
-        margin-top: 10px;
-      }
-      
-      button {
-        min-width: 100px;
-        border: 1px solid black;
 
+    .description {
+      mat-textarea {
+        textarea {
+          resize: none;
+          width: 100%;
+        }
       }
-      
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 0px;
+    }
+
+    button {
+      border: 2px solid black;
+      border-radius: 10px;
+      font-size: 20px;
+      color: white;
+      width: 180px;
+      background-color: #545fdf;
     }
   }
-  
+}
