@@ -1,5 +1,5 @@
 import { SelectionModel } from '@angular/cdk/collections';
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
@@ -8,7 +8,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { AddExistingStudentModalComponent } from 'src/app/modules/modals/add-existing-student-modal/add-existing-student-modal.component';
 import { AddNewStudentClassesComponent } from 'src/app/modules/modals/add-new-student-classes/add-new-student-classes.component';
-import { AddNewStudentModalComponent } from 'src/app/modules/modals/add-new-student-modal/add-new-student-modal.component';
 import { EditClassModalComponent } from 'src/app/modules/modals/edit-class-modal/edit-class-modal.component';
 import { EditStudentModalComponent } from 'src/app/modules/modals/edit-student-modal/edit-student-modal.component';
 import { ProgressStudentModalComponent } from 'src/app/modules/modals/progress-student-modal/progress-student-modal.component';
@@ -20,10 +19,10 @@ import { ClassDataService } from './class-data.service';
   templateUrl: './teacher-students.component.html',
   styleUrls: ['./teacher-students.component.scss'],
 })
-export class TeacherStudentsComponent implements OnInit, AfterViewInit {
+export class TeacherStudentsComponent implements OnInit {
   color = '#65447C';
   students: any[] = [];
-  dataSource = new MatTableDataSource<any>();
+  dataSource = new MatTableDataSource<any>([]);
   displayedColumns: string[] = [
     'checkbox',
     'name',
@@ -34,7 +33,7 @@ export class TeacherStudentsComponent implements OnInit, AfterViewInit {
   ];
   selection = new SelectionModel<any>(true, []);
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
+  @ViewChild(MatSort, { static: true }) sort: MatSort = new MatSort();
   private subscription: Subscription = new Subscription();
   classId: string | null = null;
   teacherId: string | null = null;
@@ -48,9 +47,9 @@ export class TeacherStudentsComponent implements OnInit, AfterViewInit {
   ) {}
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
+    this.route.params.subscribe((params) => {
       this.classId = params['classId'];
-      this.route.queryParams.subscribe(queryParams => {
+      this.route.queryParams.subscribe((queryParams) => {
         this.teacherId = queryParams['teacherId'];
         if (this.classId && this.teacherId) {
           this.classDataService.updateClassId(this.classId);
@@ -61,41 +60,37 @@ export class TeacherStudentsComponent implements OnInit, AfterViewInit {
         }
       });
     });
-  }
-
-  ngAfterViewInit(): void {
-    this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
 
+  ngAfterViewInit(): void {
+    // Asigna el paginador después de que la vista se haya inicializado
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+  }
+  
   loadStudents(): void {
     if (!this.classId) return;
     this.apiService.getListStudents({ idClass: this.classId }).subscribe({
       next: (response) => {
         this.dataSource.data = response.students;
-        this.updatePaginator();
         console.log('Students loaded', this.dataSource.data);
       },
       error: (error) => console.error('Error fetching students:', error),
     });
   }
 
-  updatePaginator() {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
-  }
-
   applyFilter(event: Event): void {
     const filterValue = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filterValue.trim().toLowerCase();
-  
+
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
   }
 
   applyClassFilter(event: any): void {
-    const hasClass = event.value; 
+    const hasClass = event.value;
     this.getStudents(hasClass);
   }
 

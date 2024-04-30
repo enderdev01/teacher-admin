@@ -8,7 +8,8 @@ import { ApiService } from 'src/app/service/api.service';
   styleUrls: ['./edit-teacher-modal.component.scss'],
 })
 export class EditTeacherModalComponent implements OnInit {
-  teacherData: any; // Asegúrate de definir el tipo adecuado si es necesario
+  teacherData: any;
+  originalTeacherData: any;
 
   constructor(
     private apiService: ApiService,
@@ -17,33 +18,57 @@ export class EditTeacherModalComponent implements OnInit {
   ) {
     console.log('Received data in modal:', data);
     this.teacherData = { ...data };
+    this.originalTeacherData = { ...data };
   }
 
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
+    console.log('Teacher data:', this.teacherData);
   }
 
   saveChanges() {
+    // Separar el nombre completo en nombre y apellido
+    const [name, ...lastnameArray] = this.teacherData.fullName.split(' ');
+    const lastname = lastnameArray.join(' ');
+  
+    // Actualizar los datos del profesor
+    this.teacherData.name = name;
+    this.teacherData.lastname = lastname;
+  
+    // Llamar a la función para editar al profesor
     this.editTeacher();
   }
+  
 
   editTeacher() {
-    const updateData = {
-      teacherID: this.teacherData.id,
-      teacherName: this.teacherData.name, // Asegúrate de que 'teacherName' es el campo correcto
-      teacherLastName: this.teacherData.lastname, // Asegúrate de que 'teacherLastName' es el campo correcto
-    };
+    const changesMade = this.checkForChanges();
 
-    this.apiService.editTeachers(updateData).subscribe({
-      next: (response) => {
-        console.log('Teacher updated:', response);
-        this.dialogRef.close({ saved: true });
-      },
-      error: (error) => {
-        console.error('Error updating teacher:', error);
-        alert('Error updating teacher: ' + error.message); // Mostrar error en interfaz para debugging
-      },
-    });
+    if (changesMade) {
+      const updateData = {
+        teacherID: this.teacherData.id,
+        teacherName: this.teacherData.name,
+        teacherLastName: this.teacherData.lastname,
+      };
+
+      this.apiService.editTeachers(updateData).subscribe({
+        next: (response) => {
+          console.log('Teacher updated:', response);
+          this.dialogRef.close({ saved: true, teacherData: this.teacherData });
+        },
+        error: (error) => {
+          console.error('Error updating teacher:', error);
+          alert('Error updating teacher: ' + error.message);
+        },
+      });
+    } else {
+      this.dialogRef.close();
+    }
+  }
+
+  private checkForChanges(): boolean {
+    return (
+      this.teacherData.name !== this.originalTeacherData.name ||
+      this.teacherData.lastname !== this.originalTeacherData.lastname
+    );
   }
 
   close() {
