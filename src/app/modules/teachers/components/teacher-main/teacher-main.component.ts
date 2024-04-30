@@ -138,21 +138,22 @@ export class TeacherMainComponent implements OnInit {
   openEditTeacherModal(teacher: any) {
     const dialogRef = this.dialog.open(EditTeacherModalComponent, {
       width: '600px',
-      data: teacher, // Asegúrate de que esto incluye id, name y lastname
+      data: teacher,
     });
 
     dialogRef.afterClosed().subscribe((result) => {
       if (result?.saved) {
         console.log('Changes were saved');
-        // Aquí podrías recargar los datos de los profesores si es necesario
+        this.loadTeachers(); 
       }
     });
   }
+
   deleteTeacher(teacher: any) {
     console.log('ID seleccionado para eliminar:', teacher.id);
     const confirmDialog = this.dialog.open(CancelSuscriptionComponent, {
       width: '600px',
-      data: { teacherId: teacher.id }, // Asegúrate de que la clave es 'teacherId'
+      data: { teacherId: teacher.id }, 
     });
 
     confirmDialog.afterClosed().subscribe((result) => {
@@ -166,7 +167,7 @@ export class TeacherMainComponent implements OnInit {
     this.apiService.deleteAccount({ teacherID: teacherId }).subscribe({
       next: () => {
         console.log('El profesor ha sido eliminado correctamente.');
-        this.loadTeachers(); // Recargar los profesores
+        this.loadTeachers(); 
       },
       error: (error) => {
         console.error('Error al eliminar el profesor:', error);

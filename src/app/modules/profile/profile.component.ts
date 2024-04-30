@@ -21,7 +21,7 @@ export class ProfileComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.retrieveTeacherData();
+    // this.retrieveTeacherData();
   }
 
   retrieveTeacherData() {

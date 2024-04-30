@@ -3,7 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { TeacherClassesComponent } from './components/teacher-classes/teacher-classes.component';
 import { TeacherMainComponent } from './components/teacher-main/teacher-main.component';
 import { TeacherStudentsComponent } from './components/teacher-students/teacher-students.component';
-import { TeachersComponent } from './teachers.component';
 
 const routes: Routes = [
   {
