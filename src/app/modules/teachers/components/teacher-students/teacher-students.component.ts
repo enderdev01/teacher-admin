@@ -1,5 +1,5 @@
 import { SelectionModel } from '@angular/cdk/collections';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
@@ -20,8 +20,8 @@ import { ClassDataService } from './class-data.service';
   templateUrl: './teacher-students.component.html',
   styleUrls: ['./teacher-students.component.scss'],
 })
-export class TeacherStudentsComponent implements OnInit {
-  color = '#545FDF';
+export class TeacherStudentsComponent implements OnInit, AfterViewInit {
+  color = '#65447C';
   students: any[] = [];
   dataSource = new MatTableDataSource<any>();
   displayedColumns: string[] = [
@@ -34,10 +34,9 @@ export class TeacherStudentsComponent implements OnInit {
   ];
   selection = new SelectionModel<any>(true, []);
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort, { static: true }) sort: MatSort = new MatSort();
+  @ViewChild(MatSort) sort!: MatSort;
   private subscription: Subscription = new Subscription();
   classId: string | null = null;
-  list_students: any;
   teacherId: string | null = null;
 
   constructor(
@@ -49,57 +48,66 @@ export class TeacherStudentsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.route.params.subscribe((params) => {
+    this.route.params.subscribe(params => {
       this.classId = params['classId'];
-      this.route.queryParams.subscribe((queryParams) => {
+      this.route.queryParams.subscribe(queryParams => {
         this.teacherId = queryParams['teacherId'];
         if (this.classId && this.teacherId) {
           this.classDataService.updateClassId(this.classId);
           this.classDataService.updateTeacherId(this.teacherId);
-          this.loadStudents();
+          this.loadStudents(); // Carga inicial de estudiantes
         } else {
           console.error('Class ID or Teacher ID is missing from the URL');
         }
       });
     });
   }
-   
-  loadStudents(): void {
-    if (!this.classId) return;
-    this.apiService.getListStudents({ idClass: this.classId }).subscribe({
-      next: (response) => {
-        this.dataSource.data = response.students;
-        console.log('Students loaded', this.dataSource.data);
-      },
-      error: (error) => console.error('Error fetching students:', error),
-    });
-  }
-  
-  applyFilter(event: Event) {
-    const filterValue = (event.target as HTMLInputElement).value;
-    this.dataSource.filter = filterValue.trim().toLowerCase();
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage();
-    }
-  }
-
-  applyClassFilter(event: any) {
-    const hasClass = event.value;  // Asegurarse que el valor existe
-    this.getStudents(hasClass);
-  }
-  
-  getStudents(hasClass: string) {
-    // Implementación de la función que filtra estudiantes por la presencia de clases
-    this.dataSource.filterPredicate = (data: any, filter: string) => {
-      return filter === "true" ? (data.className !== null && data.className !== '') : (data.className === null || data.className === '');
-    };
-    this.dataSource.filter = hasClass;
-  }
 
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
+
+  loadStudents(): void {
+    if (!this.classId) return;
+    this.apiService.getListStudents({ idClass: this.classId }).subscribe({
+      next: (response) => {
+        this.dataSource.data = response.students;
+        this.updatePaginator();
+        console.log('Students loaded', this.dataSource.data);
+      },
+      error: (error) => console.error('Error fetching students:', error),
+    });
+  }
+
+  updatePaginator() {
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
+  }
+
+  applyFilter(event: Event): void {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+  
+    if (this.dataSource.paginator) {
+      this.dataSource.paginator.firstPage();
+    }
+  }
+
+  applyClassFilter(event: any): void {
+    const hasClass = event.value; 
+    this.getStudents(hasClass);
+  }
+
+  getStudents(hasClass: string): void {
+    this.dataSource.filterPredicate = (data: any, filter: string) => {
+      return filter === 'true'
+        ? data.className !== null && data.className !== ''
+        : data.className === null || data.className === '';
+    };
+    this.dataSource.filter = hasClass;
+  }
+
   openProgressStudentModal(student: any): void {
     this.dialog.open(ProgressStudentModalComponent, {
       width: '1200px',
@@ -130,21 +138,27 @@ export class TeacherStudentsComponent implements OnInit {
   }
 
   openAddExistingStudentModal(): void {
-    console.log('Opening Add Existing Student Modal with classId:', this.classId);  
+    console.log(
+      'Opening Add Existing Student Modal with classId:',
+      this.classId
+    );
     if (this.classId !== null) {
       this.classDataService.updateClassId(this.classId); // Usa el método correcto
       this.dialog
-        .open(AddExistingStudentModalComponent, { width: '40vw', height: 'auto' })
+        .open(AddExistingStudentModalComponent, {
+          width: '40vw',
+          height: 'auto',
+        })
         .afterClosed()
         .subscribe(() => {
           this.loadStudents();
         });
     } else {
-      console.error('Class ID is missing when trying to open Add Existing Student Modal');
+      console.error(
+        'Class ID is missing when trying to open Add Existing Student Modal'
+      );
     }
   }
-  
-  
 
   openAddNewStudentModal(): void {
     if (this.classId !== null) {

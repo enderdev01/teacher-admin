@@ -131,7 +131,7 @@
             </button>
 
             <button mat-icon-button class="action-button">
-              <img src="../assets/img/Trash icon.svg" width="24" height="24" />
+              <img src="../assets/img/Delete icon.svg" width="24" height="24" />
             </button>
           </div>
         </td>
@@ -145,4 +145,9 @@
       showFirstLastButtons
     ></mat-paginator>
   </div>
+  <ng-template #noStudents>
+    <div class="no-students">
+      <h2>No teachers available.</h2>
+    </div>
+  </ng-template>
 </div>
