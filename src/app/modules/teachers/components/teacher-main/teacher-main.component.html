@@ -8,8 +8,8 @@
     </div>
     <mat-form-field appearance="outline" class="search-bar">
       <mat-icon matPrefix>search</mat-icon>
-      <input matInput placeholder="Search" />
-    </mat-form-field>
+      <input matInput placeholder="Search" (keyup)="applyFilter($event)" />
+    </mat-form-field>    
     <!-- <mat-form-field appearance="outline" class="filter">
       <mat-label>Filter by</mat-label>
       <mat-select>

@@ -40,9 +40,41 @@ export class TeacherMainComponent implements OnInit {
     private apiService: ApiService
   ) {}
 
+  
   ngOnInit(): void {
     this.loadTeachers();
+    this.dataSource.filterPredicate = (data, filter: string) => {
+      return data.fullName.toLowerCase().includes(filter);
+    };
   }
+
+  loadTeachers() {
+    this.apiService.getTeachers().subscribe({
+      next: (teachers) => {
+        this.dataSource.data = teachers.map((teacher: any) => ({
+          id: teacher.id,
+          fullName: `${teacher.name} ${teacher.lastname}`,
+          subscriptionName: teacher.subscription_name || 'No especificado',
+          classCount: teacher.lstclasses,
+          studentCount: teacher.lst_students,
+          lastConnection: 'No disponible',
+        }));
+        this.dataSource.sort = this.sort;
+        this.dataSource.paginator = this.paginator;
+      },
+      error: (error) => console.error('Error al cargar los profesores:', error),
+    });
+  }
+
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+  
+    if (this.dataSource.paginator) {
+      this.dataSource.paginator.firstPage();
+    }
+  }
+  
 
   navigateToClassDetail(id: string) {
     console.log('Navigating with teacher ID:', id);
@@ -51,27 +83,6 @@ export class TeacherMainComponent implements OnInit {
     } else {
       console.error('Teacher ID is undefined');
     }
-  }
-
-  loadTeachers() {
-    this.apiService.getTeachers().subscribe({
-      next: (teachers) => {
-        const mappedTeachers = teachers.map((teacher: any) => ({
-          id: teacher.id,
-          fullName: `${teacher.name} ${teacher.lastname}`,
-          subscriptionName: teacher.subscription_name || 'No especificado',
-          classCount: teacher.lstclasses,
-          studentCount: teacher.lst_students,
-          lastConnection: 'No disponible',
-        }));
-        this.dataSource.data = mappedTeachers;
-        this.dataSource.sort = this.sort;
-        this.dataSource.paginator = this.paginator;
-      },
-      error: (error) => {
-        console.error('Error al cargar los profesores:', error);
-      },
-    });
   }
 
   openModal() {
