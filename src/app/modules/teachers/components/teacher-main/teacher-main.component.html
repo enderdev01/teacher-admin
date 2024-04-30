@@ -2,21 +2,21 @@
   <div class="top">
     <div class="title">
       <h1 class="title-h1">Add Teacher</h1>
-      <button mat-icon-button class="add-btn" (click)="openModal()">
+      <!-- <button mat-icon-button class="add-btn" (click)="openModal()">
         <img class="add-icon" src="../assets/img/Addclass icon.svg" />
-      </button>
+      </button> -->
     </div>
     <mat-form-field appearance="outline" class="search-bar">
       <mat-icon matPrefix>search</mat-icon>
       <input matInput placeholder="Search" />
     </mat-form-field>
-    <mat-form-field appearance="outline" class="filter">
+    <!-- <mat-form-field appearance="outline" class="filter">
       <mat-label>Filter by</mat-label>
       <mat-select>
         <mat-option value="option1">Class</mat-option>
         <mat-option value="option2">No Class</mat-option>
       </mat-select>
-    </mat-form-field>
+    </mat-form-field> -->
   </div>
   <div class="down">
     <table mat-table [dataSource]="dataSource" matSort class="tablemat">

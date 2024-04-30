@@ -8,19 +8,16 @@
         <mat-icon matPrefix>
           <img class="search-icon1" src="../../../../../assets/img/search.svg" />
         </mat-icon>
-        <input
-          matInput
-          placeholder="Search"
-          (keyup)="applyFilter($any($event.target).value)"
-        />
+        <input matInput placeholder="Search" (keyup)="applyFilter($event)" />
       </mat-form-field>
+      
       <mat-form-field appearance="outline" class="filter">
         <mat-label>Filter by</mat-label>
-        <mat-select (selectionChange)="applyClassFilter($event.value)">
+        <mat-select (selectionChange)="applyClassFilter($event)">
           <mat-option value="true">Class</mat-option>
           <mat-option value="false">No Class</mat-option>
-        </mat-select>
-      </mat-form-field>
+        </mat-select>        
+      </mat-form-field>      
     </div>
     <div class="right-container">
       <div class="side">
@@ -49,7 +46,7 @@
         </button>
       </div>
     </div>
-</div>
+  </div>
 
   <div class="down">
     <div *ngIf="dataSource.data && dataSource.data.length > 0; else noStudents">

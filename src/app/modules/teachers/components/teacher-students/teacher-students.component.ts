@@ -63,8 +63,7 @@ export class TeacherStudentsComponent implements OnInit {
       });
     });
   }
- 
-  
+   
   loadStudents(): void {
     if (!this.classId) return;
     this.apiService.getListStudents({ idClass: this.classId }).subscribe({
@@ -76,6 +75,27 @@ export class TeacherStudentsComponent implements OnInit {
     });
   }
   
+  applyFilter(event: Event) {
+    const filterValue = (event.target as HTMLInputElement).value;
+    this.dataSource.filter = filterValue.trim().toLowerCase();
+    if (this.dataSource.paginator) {
+      this.dataSource.paginator.firstPage();
+    }
+  }
+
+  applyClassFilter(event: any) {
+    const hasClass = event.value;  // Asegurarse que el valor existe
+    this.getStudents(hasClass);
+  }
+  
+  getStudents(hasClass: string) {
+    // Implementación de la función que filtra estudiantes por la presencia de clases
+    this.dataSource.filterPredicate = (data: any, filter: string) => {
+      return filter === "true" ? (data.className !== null && data.className !== '') : (data.className === null || data.className === '');
+    };
+    this.dataSource.filter = hasClass;
+  }
+
   ngAfterViewInit(): void {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
@@ -109,20 +129,6 @@ export class TeacherStudentsComponent implements OnInit {
     }
   }
 
-  applyFilter(filterValue: string) {
-    this.list_students.filter = filterValue.trim().toLowerCase();
-    console.log(this.list_students.filter);
-    if (this.list_students.paginator) {
-      this.list_students.paginator.firstPage();
-    }
-  }
-
-  applyClassFilter(hasClass: string) {
-    this.getStudents(hasClass);
-  }
-  getStudents(hasClass: string) {
-    throw new Error('Method not implemented.');
-  }
   openAddExistingStudentModal(): void {
     console.log('Opening Add Existing Student Modal with classId:', this.classId);  
     if (this.classId !== null) {
