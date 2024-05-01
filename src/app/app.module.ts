@@ -31,6 +31,7 @@ import { ChangeTeacherPasswordComponent } from './modules/modals/change-teacher-
 import { DeleteAccountComponent } from './modules/modals/delete-account/delete-account.component';
 import { AddNewStudentClassesComponent } from './modules/modals/add-new-student-classes/add-new-student-classes.component';
 import { CancelSuscriptionComponent } from './modules/modals/cancel-suscription copy/cancel-suscription.component';
+import { MatSortModule } from '@angular/material/sort';
 
 @NgModule({
   declarations: [
@@ -69,7 +70,8 @@ import { CancelSuscriptionComponent } from './modules/modals/cancel-suscription 
     FormsModule,
     HttpClientModule,
     MatDialogModule,
-    MainModule
+    MainModule,
+    MatSortModule
   ],
   providers: [],
   bootstrap: [AppComponent]

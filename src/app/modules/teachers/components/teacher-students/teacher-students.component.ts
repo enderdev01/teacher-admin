@@ -20,6 +20,7 @@ import { ClassDataService } from './class-data.service';
   styleUrls: ['./teacher-students.component.scss'],
 })
 export class TeacherStudentsComponent implements OnInit {
+  loaded: boolean = false;
   color = '#65447C';
   students: any[] = [];
   dataSource = new MatTableDataSource<any>();
@@ -48,22 +49,34 @@ export class TeacherStudentsComponent implements OnInit {
 
   ngOnInit(): void {
     this.route.params.subscribe((params) => {
+      this.loaded = false;
       this.classId = params['classId'];
       this.route.queryParams.subscribe((queryParams) => {
         this.teacherId = queryParams['teacherId'];
         if (this.classId && this.teacherId) {
+          console.log('Class ID:', this.classId, 'Teacher ID:', this.teacherId);
           this.classDataService.updateClassId(this.classId);
           this.classDataService.updateTeacherId(this.teacherId);
           this.loadStudents(); // Carga inicial de estudiantes
+          this.dataSource.sort = this.sort;
         } else {
           console.error('Class ID or Teacher ID is missing from the URL');
         }
       });
     });
-    this.dataSource.sort = this.sort;
   }
 
-  ngAfterViewInit(): void {
+  @ViewChild(MatSort) set matSort(ms: MatSort) {
+    this.sort = ms;
+    this.setDataSourceAttributes();
+  }
+
+  @ViewChild(MatPaginator) set matPaginator(mp: MatPaginator) {
+    this.paginator = mp;
+    this.setDataSourceAttributes();
+  }
+
+  setDataSourceAttributes() {
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
@@ -73,6 +86,7 @@ export class TeacherStudentsComponent implements OnInit {
     this.apiService.getListStudents({ idClass: this.classId }).subscribe({
       next: (response) => {
         this.dataSource.data = response.students;
+        this.loaded = true;
         console.log('Students loaded', this.dataSource.data);
       },
       error: (error) => console.error('Error fetching students:', error),

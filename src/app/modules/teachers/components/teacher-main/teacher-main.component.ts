@@ -60,12 +60,26 @@ export class TeacherMainComponent implements OnInit {
           lastConnection: 'No disponible',
         }));
         this.dataSource.sort = this.sort;
-        this.dataSource.paginator = this.paginator;
       },
       error: (error) => {
         console.error('Error al cargar los profesores:', error);
       },
     });
+  }
+
+  @ViewChild(MatSort) set matSort(ms: MatSort) {
+    this.sort = ms;
+    this.setDataSourceAttributes();
+  }
+
+  @ViewChild(MatPaginator) set matPaginator(mp: MatPaginator) {
+    this.paginator = mp;
+    this.setDataSourceAttributes();
+  }
+
+  setDataSourceAttributes() {
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sort = this.sort;
   }
 
   applyFilter(event: Event) {
