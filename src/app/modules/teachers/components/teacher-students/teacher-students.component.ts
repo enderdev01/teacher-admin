@@ -22,7 +22,7 @@ import { ClassDataService } from './class-data.service';
 export class TeacherStudentsComponent implements OnInit {
   color = '#65447C';
   students: any[] = [];
-  dataSource = new MatTableDataSource<any>([]);
+  dataSource = new MatTableDataSource<any>();
   displayedColumns: string[] = [
     'checkbox',
     'name',
@@ -64,11 +64,10 @@ export class TeacherStudentsComponent implements OnInit {
   }
 
   ngAfterViewInit(): void {
-    // Asigna el paginador después de que la vista se haya inicializado
     this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
-  
+
   loadStudents(): void {
     if (!this.classId) return;
     this.apiService.getListStudents({ idClass: this.classId }).subscribe({

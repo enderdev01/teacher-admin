@@ -8,11 +8,15 @@
         </button>
       </div>
       <div class="menu-container">
-        <button class="students-btn" mat-button (click)="navigate('/main/teachers')">
+        <button
+          class="students-btn"
+          mat-button
+          (click)="navigate('/main/teachers')"
+        >
           <img src="../assets/img/Classes.svg" />
           Teachers
         </button>
-        <button class="classes-btn" mat-button routerLink="content">
+        <button class="classes-btn" mat-button routerLink="/main/content">
           <img src="../assets/img/Content.svg" />
           Content
         </button>
