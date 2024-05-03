@@ -1,0 +1,45 @@
+<div class="main">
+  <div class="top">
+    <div class="side">
+      <h1>{{ unitContent?.length || '0' }} Units</h1>
+      <button mat-button class="more-units" (click)="openModal()">✚ Units</button>
+    </div>
+    <div class="return">
+      <button mat-button class="btnreturn" routerLink="/main/classes">
+        Return
+        <img class="imgbtn" src="../assets/img/Return icon.svg" width="40px" height="52px"/>
+      </button>
+    </div>
+  </div>
+
+  <div class="table-container" *ngIf="unitContent?.length">
+    <table class="table">
+      <tbody>
+        <!-- Uso de *ngFor para iterar sobre unitContent.data -->
+        <tr *ngFor="let unit of unitContent" style="border: 2px solid red; border-radius: 20px; gap: 20px;">
+          <td class="cell-img">
+            <div class="unit-container">
+              <div class="unit-top">
+                <!-- Opcional: Aquí puedes poner algún indicador si es necesario -->
+              </div>
+              <div class="unit-middle">
+                <h1>{{ unit.name }}</h1>
+              </div>
+              <div class="unit-bottom">
+                <button mat-button (click)="viewMore(unit.id)">View More</button>
+              </div>
+            </div>
+          </td>
+          <td class="cell-text">
+            {{ unit.description }}
+          </td>
+          <td class="cell-icon">
+            <button mat-icon-button class="trash-icon" aria-label="Delete" (click)="deleteUnit(unit.id)">
+              <img class="trashito" src="../assets/img/Trash icon.svg"/>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

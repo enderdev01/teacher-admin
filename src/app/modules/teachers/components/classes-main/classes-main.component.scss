@@ -1,0 +1,23 @@
+.main {
+  margin: 50px;
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 1024px) {
+  .main{
+    margin: 15px !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .main{
+    width: 100% !important;
+    margin: 5px !important;
+    width: 100% !important;
+  }
+}

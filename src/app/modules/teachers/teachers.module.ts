@@ -17,6 +17,12 @@ import { MatSortModule } from '@angular/material/sort';
 import { MatTableModule } from '@angular/material/table';
 import { MaterialModule } from 'src/app/shared/material/material.module';
 import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatMenuModule } from '@angular/material/menu';
+import { ClassesContentComponent } from './components/classes-content/classes-content.component';
+import { ClassesMainComponent } from './components/classes-main/classes-main.component';
+import { ClassesProgressComponent } from './components/classes-progress/classes-progress.component';
 
 
 @NgModule({
@@ -24,20 +30,31 @@ import { FormsModule } from '@angular/forms';
     TeachersComponent,
     TeacherClassesComponent,
     TeacherStudentsComponent,
-    TeacherMainComponent
+    TeacherMainComponent,
+    ClassesMainComponent,
+    ClassesProgressComponent,
+    ClassesContentComponent
   ],
   imports: [
     CommonModule,
     SharedModule,
     MaterialModule,
-    MatTabsModule,
     TeachersRoutingModule,
     MatIconModule,
     MatSortModule,
     FormsModule,
+    SharedModule,
+    MatTabsModule,
     MatFormFieldModule,
     MatInputModule,
     MatTableModule,
+    CommonModule,
+    SharedModule,
+    MatButtonModule,
+    MatDialogModule,
+    FormsModule,
+    MatIconModule,
+    MatMenuModule,
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,

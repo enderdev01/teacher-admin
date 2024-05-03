@@ -13,6 +13,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule } from '@angular/forms';
 import { SafePipe } from 'src/app/pipes/safe.pipe';
 import { MacawsComponent } from '../content/components/macaws/macaws.component';
+import { MatTabsModule } from '@angular/material/tabs';
 
 @NgModule({
   declarations: [
@@ -27,6 +28,7 @@ import { MacawsComponent } from '../content/components/macaws/macaws.component';
     CommonModule,
     SharedModule,
     FormsModule,
+    MatTabsModule,
     MatFormFieldModule,
     MatInputModule,
     MaterialModule,
