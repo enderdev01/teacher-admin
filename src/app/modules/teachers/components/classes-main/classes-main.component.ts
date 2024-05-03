@@ -21,13 +21,9 @@ export class ClassesMainComponent implements OnInit {
   ngOnInit() {
     this.route.params.subscribe(params => {
       const idClass = params['id'];
-      console.log('ID de la clase:', idClass);
-  
       if (idClass) {
         this.apiService.getClass({ id_class: idClass }).subscribe({
           next: (response) => {
-            console.log('Detalles de la clase:', response);
-            // this.classDataService.updateClassDetails(response);
             this.classDataService.updateClassId(idClass);
           },
           error: (error) => {

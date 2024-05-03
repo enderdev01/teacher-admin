@@ -1,62 +1,109 @@
 .modal {
-  display: block; /* Cambiar a 'none' para ocultar el modal */
+  display: flex;
   position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgba(0,0,0,0.4);
-}
-
-.title {
-  display: flex; /* Usa flex para alinear los elementos internos */
-  justify-content: space-between; /* Esto separará los elementos uniformemente */
-  align-items: center; /* Esto centrará los elementos verticalmente */
-}
-
-
-.title h2 {
-  margin-right: 120px;
-}
-
-.close {
-  cursor: pointer;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
 }
 
 .modal-content {
   background-color: #fefefe;
-  margin: 10% auto;
   padding: 20px;
-  border: 1px solid #888;
-  width: 80%;
+  border-radius: 5px;
+  text-align: center;
+  width: 600px;
+  max-width: 100%;
+  height: auto; /* Ajustado para auto para adaptarse al contenido */
+  max-height: 90vh; /* Ajustado para 90vh para un mejor ajuste en la pantalla */
+  overflow-y: auto;
+}
+
+.titles-container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.title-left h1 {
+  color: #009B76;
+  font-weight: bold;
+  margin: 0; /* Elimina margen por defecto para títulos */
+}
+.title-center h2{
+  color: white !important;
+  margin: 0;
+}
+.title-right{
+  color: white;
+  margin:0;
 }
 
 .units-container {
   display: flex;
-  overflow-x: auto;
+  flex-wrap: wrap;
   gap: 10px;
-  padding: 20px;
-  margin-top: 20px;
+  justify-content: center;
 }
 
 .unit-card {
-  min-width: 200px;
-  border: 1px solid #ddd;
+  border: 2px solid red;
+  border-radius: 20px;
   padding: 10px;
-  margin: 0 5px;
-  flex-shrink: 0; /* Evita que se reduzca el tamaño de los elementos */
-  text-align: center;
-}
-
-.unit-card img {
-  max-width: 100%;
-  height: auto;
-}
-
-.close:hover,
-.close:focus {
-  color: black;
-  text-decoration: none;
+  width: calc(100% / 4 - 20px); /* Ajustado para que quepan 4 tarjetas por fila con el gap */
+  height: auto; /* Altura auto para adaptarse al contenido */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   cursor: pointer;
+}
+.selected {
+  border: 2px solid #007bff; /* por ejemplo, un borde azul para indicar selección */
+  background-color: #e7f3ff; /* y un fondo más claro */
+}
+
+.unit-details h1 {
+  font-size: 18px;
+  margin: 5px 0;
+}
+
+.unit-details p {
+  text-align: center;
+  margin: 5px 0;
+}
+
+.trash-icon, .view-more {
+  margin-top: 10px;
+}
+
+.view-more {
+  border: none;
+  background-color: #009B76;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.button-container {
+  margin-top: 20px;
+}
+
+.button-container .add-unit-button {
+  background-color: #009B76;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .units-container {
+    flex-direction: column;
+  }
+  .unit-card {
+    width: 100%; /* Las tarjetas ocupan todo el ancho disponible */
+  }
 }

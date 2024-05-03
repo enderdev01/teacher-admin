@@ -13,6 +13,7 @@ import { ClassDataService } from '../teacher-students/class-data.service';
 export class ClassesContentComponent implements OnInit {
   classDetails: any;
   unitContent: any;
+  classId: string | null = null;
 
   constructor(
     public dialog: MatDialog,
@@ -23,22 +24,24 @@ export class ClassesContentComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      const idClass = params['id'];
-      if (idClass) {
-        this.classDataService.updateClassId(idClass);
-        this.getClassDetails(idClass); 
-        this.getListUnits(idClass); 
+    this.classDataService.currentClassId.subscribe(classId => {
+      this.classId = classId;
+      console.log('Valor de idClass en ClassesContentComponent:', this.classId);
+      if (this.classId) {
+        this.getClassDetails(this.classId);
+        this.getListUnits(this.classId);
       }
     });
   }
+  
 
   viewMore(unitId: string): void {
     // Navega a content-main como una ruta hija de main
     this.router.navigate(['/main/content-main', { id: unitId }]); // si deseas pasar un parámetro
   }
 
-  getClassDetails(classId: string): void {
+  getClassDetails(classId: string | null): void {
+    if (!classId) return; // Comprobación de nulabilidad
     this.apiService.getClass({ id_class: classId }).subscribe({
       next: (response) => {
         this.classDetails = response.data;
@@ -49,7 +52,8 @@ export class ClassesContentComponent implements OnInit {
     });
   }
 
-  getListUnits(classId: string): void {
+  getListUnits(classId: string | null): void {
+    if (!classId) return; // Comprobación de nulabilidad
     const data = { idClass: classId };
     this.apiService.getListUnits(data).subscribe({
       next: (response) => {
@@ -64,12 +68,13 @@ export class ClassesContentComponent implements OnInit {
   
 
   openModal() {
+    if (!this.classId) return; // Comprobación de nulabilidad
     const dialogRef = this.dialog.open(MoreUnitsModalComponent, {
       width: '600px',
       height: '500px',
       data: {
-        worldId:this.classDetails.worldId,
-        classId: this.classDetails.id
+        worldId: this.classDetails?.worldId,
+        classId: this.classId
       }
     });
   
@@ -81,16 +86,17 @@ export class ClassesContentComponent implements OnInit {
   }
   
   deleteUnit(unitId: string): void {
+    if (!this.classId) return; // Comprobación de nulabilidad
     if (confirm('Are you sure you want to delete this unit?')) {
       const payload = {
-        class_id: this.classDetails.id,
+        class_id: this.classId,
         unit_id: unitId,
       };
 
       this.apiService.delUnitsClass(payload).subscribe({
         next: (response) => {
           console.log(response.message);
-          this.getListUnits(this.classDetails.id);
+          this.getListUnits(this.classId);
         },
         error: (error) => {
           console.error('Error deleting the unit:', error);

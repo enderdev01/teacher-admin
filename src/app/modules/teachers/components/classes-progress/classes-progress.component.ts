@@ -1,15 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ClassDataService } from '../teacher-students/class-data.service';
 
 @Component({
   selector: 'app-classes-progress',
   templateUrl: './classes-progress.component.html',
   styleUrls: ['./classes-progress.component.scss']
 })
-export class ClassesProgressComponent {
-  showContent: boolean = false; // Variable para controlar la visibilidad del componente de contenido
+export class ClassesProgressComponent implements OnInit {
+  classId: string | null = null;
 
-  // Método para mostrar el componente de contenido
-  showContentComponent() {
-    this.showContent = true;
+  constructor(private classDataService: ClassDataService) {}
+
+  ngOnInit(): void {
+    this.classDataService.currentClassId.subscribe(classId => {
+      this.classId = classId;
+      console.log('Valor de idClass en ClassesProgressComponent:', this.classId);
+    });
   }
 }
