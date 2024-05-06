@@ -159,8 +159,7 @@ export class TeacherStudentsComponent implements OnInit {
       this.classDataService.updateClassId(this.classId); // Usa el método correcto
       this.dialog
         .open(AddExistingStudentModalComponent, {
-          width: '40vw',
-          height: 'auto',
+          width: '600px',
         })
         .afterClosed()
         .subscribe(() => {
@@ -178,7 +177,7 @@ export class TeacherStudentsComponent implements OnInit {
       sessionStorage.setItem('classId', this.classId);
     }
     this.dialog
-      .open(AddNewStudentClassesComponent, { width: '40vw', height: 'auto' })
+      .open(AddNewStudentClassesComponent, { width: '600px' })
       .afterClosed()
       .subscribe(() => {
         this.loadStudents();
@@ -187,7 +186,10 @@ export class TeacherStudentsComponent implements OnInit {
 
   openEditStudentModal(student: any): void {
     this.dialog
-      .open(EditStudentModalComponent, { data: student, width: '600px' })
+      .open(EditStudentModalComponent, {
+        data: student,
+        width: '600px'
+      })
       .afterClosed()
       .subscribe(() => {
         this.loadStudents();

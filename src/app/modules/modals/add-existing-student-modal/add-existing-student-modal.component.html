@@ -2,23 +2,25 @@
   <div class="modal-header">
     <h2>Students</h2>
   </div>
-  <table class="students-table">
-    <thead>
-      <tr>
-        <th style="border-radius: 10px 0 0 10px">
-          <input type="checkbox" [checked]="isAllSelected()" (change)="toggleAllSelection()" [indeterminate]="selection.hasValue() && !isAllSelected()">
-        </th>
-        <th style="border-radius: 0 10px 10px 0">Name</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let student of dataSource.data; let i = index">
-        <td>
-          <input type="checkbox" [checked]="selection.isSelected(student)" (change)="$event ? selection.toggle(student) : null">
-        </td>
-        <td>{{ student.name }}</td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="students-table-container">
+    <table class="students-table">
+      <thead>
+        <tr>
+          <th style="border-radius: 10px 0 0 10px">
+            <input type="checkbox" [checked]="isAllSelected()" (change)="toggleAllSelection()" [indeterminate]="selection.hasValue() && !isAllSelected()">
+          </th>
+          <th style="border-radius: 0 10px 10px 0">Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of dataSource.data; let i = index">
+          <td>
+            <input type="checkbox" [checked]="selection.isSelected(student)" (change)="$event ? selection.toggle(student) : null">
+          </td>
+          <td>{{ student.name }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
   <button class="add-existing" (click)="openAddedStudentModal()">Add existing</button>
 </div>

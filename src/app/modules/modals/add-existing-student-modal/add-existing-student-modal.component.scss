@@ -1,38 +1,42 @@
 .students-modal {
-  background-color: white;
-  width: 90%;
-  height: auto;
-  margin: 5% auto;
-  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  min-height: 100%; /* Asegura que el modal intente ocupar toda la altura */
 }
 
 .modal-header {
   display: flex;
-  justify-content: center; /* Centra horizontalmente */
-  align-items: center; /* Centra verticalmente */
-  margin-bottom: 20px;
-
+  justify-content: center;
+  align-items: center;
   h2 {
-    display: flex;
-    color: #545fdf;
+    color: #65447c;
     font-size: 30px;
     font-weight: bold;
-    align-self: center;
-    margin-top: -10px;
   }
+  margin-bottom: 20px;
 }
 
-.close-button {
-  background: none;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
-  color: white;
+.students-table-container {
+  flex-grow: 1;
+  width: 70%;
+  overflow-y: auto;
+  margin-bottom: 20px;
 }
 
 .students-table {
   width: 100%;
   border-collapse: collapse;
+}
+
+.students-table thead th {
+  background-color: #65447c;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .students-table th,
@@ -42,30 +46,16 @@
   border-bottom: 1px solid #ddd;
 }
 
-.students-table th {
-  background-color: #545fdf;
-  color: white;
-  white-space: nowrap;
-}
-
-.students-table td {
-  vertical-align: middle;
-}
-
 .add-existing {
   background-color: #4bbf90;
   color: black;
-  display: flex;
-  flex-direction: column;
+  font-weight: bold;
   padding: 10px 20px;
-  border: 2px solid black;
+  font-size: 20px;
+  border: none;
   border-radius: 5px;
+  border: 2px solid #000000;
   cursor: pointer;
-  align-items: center;
-  align-content: center;
-  justify-content: center;
-  margin-top: 20px;
-  margin-left: auto; /* Margen automático a la izquierda */
-  margin-right: auto; /* Margen automático a la derecha */
   width: 50%;
+  align-self: center;
 }
