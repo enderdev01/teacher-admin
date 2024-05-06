@@ -1,116 +1,78 @@
 .dashboard-modal {
   display: flex;
-  align-content: center;
-  width: 90%;
-  padding: 10px;
+  justify-content: space-between; /* Asegura que los contenedores se distribuyan a lo largo de la línea */
+  align-items: center; /* Alinea verticalmente los elementos */
+  width: auto; /* Ocupa el ancho completo del contenedor padre */
+  padding: 20px 0px 20px 0; /* Espaciado alrededor del contenido interior */
+  border: 2px solid #65447c;
+  border-radius: 4px;
 }
 
-
-.left-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%; 
-}
-
-.bar-graph {
-  text-align: center; 
-  padding: 10px;
-}
-
-.bar-graph img {
-  max-width: 100%;
-  height: auto;
-  margin-bottom: 20px;
-}
-
-mat-form-field {
-  width: 100%; 
-  margin-top: 20px; 
-}
-
-
-
-
-
+.left-container,
 .middle-container {
+  flex: 1; /* Asigna a cada contenedor un tercio del espacio disponible */
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 0 20px;
-  margin-right: 80px;
-  margin-top: 100px;
+  align-items: center; /* Centra los contenidos de cada contenedor */
+}
+
+h1 {
+  font-weight: bold;
+  align-content: center;
+  margin-right: 70px;
 }
 
 .pie-chart {
-  text-align: center;
-  position: relative; 
+  width: 100%; /* Asegura que la gráfica use todo el espacio horizontal disponible */
+  display: flex;
+  padding-right: -50px;
+  padding-left: -50px;
+  justify-content: center; /* Centra la gráfica horizontalmente */
+  margin-bottom: 20px; /* Espacio debajo de la gráfica */
 }
 
-.time-above {
-  margin-top: 20px;
-  margin-bottom: 0;
+.custom-pie-chart {
+  background-color: white;
 }
-
-.chart-with-text {
-  position: relative;
-}
-
-.time-right {
-  position: absolute;
-  right: -50px; 
-  top: 50%; 
-  transform: translateY(-50%); 
-}
-
-.time-below {
-  margin-top: 0px; 
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-
-
-
 
 .right-container {
+  flex: 1;
   display: flex;
+  margin: 0;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  margin-right: -80px;
-}
 
-.stats-block {
-  border: 2px solid #000;
-  padding: 10px;
-  width: 200px;
-  height: 400px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
+  .stats-block {
+    border: 2px solid #000;
+    border-radius: 10px;
+    padding: 10px;
+    width: 70%;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
 
-.top-stats,
-.bottom-stats {
-  display: flex;
-  flex-direction: column;
-}
+  .top-stats,
+  .bottom-stats {
+    display: flex;
+    flex-direction: column;
+  }
 
-.stats-title,
-.stats-value {
-  width: 100%;
-}
+  .stats-title,
+  .stats-value {
+    width: 100%;
+  }
 
-.stats-title {
-  font-weight: bold;
-  margin-bottom: 0;
-}
+  .stats-title {
+    font-weight: bold;
+    margin-bottom: 0;
+  }
 
-.stats-value {
-  text-align: right;
-  margin-top: -20px; 
+  .stats-value {
+    text-align: right;
+    margin-top: -20px;
+    color: #65447c;
+    font-weight: bold;
+  }
 }

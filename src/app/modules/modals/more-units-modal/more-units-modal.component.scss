@@ -10,13 +10,16 @@
 
 .modal-content {
   background-color: #fefefe;
-  padding: 20px;
+  padding: 25px 50px 25px 50px;
+  position: relative;
+  border-radius: 4px;
+  border: 2px solid #545fdf !important;
   border-radius: 5px;
   text-align: center;
   width: 600px;
   max-width: 100%;
-  height: auto; /* Ajustado para auto para adaptarse al contenido */
-  max-height: 90vh; /* Ajustado para 90vh para un mejor ajuste en la pantalla */
+  height: auto;
+  max-height: 90vh;
   overflow-y: auto;
 }
 
@@ -27,17 +30,18 @@
 }
 
 .title-left h1 {
-  color: #009B76;
+  color: #009b76;
   font-weight: bold;
-  margin: 0; /* Elimina margen por defecto para títulos */
-}
-.title-center h2{
-  color: white !important;
   margin: 0;
 }
-.title-right{
+.title-center h2 {
+  color: white !important;
+  margin: 0;
+  font-weight: bold;
+}
+.title-right {
   color: white;
-  margin:0;
+  margin: 0;
 }
 
 .units-container {
@@ -51,16 +55,16 @@
   border: 2px solid red;
   border-radius: 20px;
   padding: 10px;
-  width: calc(100% / 4 - 20px); /* Ajustado para que quepan 4 tarjetas por fila con el gap */
-  height: auto; /* Altura auto para adaptarse al contenido */
+  width: calc(100% / 4 - 20px);
+  height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   cursor: pointer;
 }
 .selected {
-  border: 2px solid #007bff; /* por ejemplo, un borde azul para indicar selección */
-  background-color: #e7f3ff; /* y un fondo más claro */
+  border: 2px solid #007bff;
+  background-color: #e7f3ff;
 }
 
 .unit-details h1 {
@@ -73,13 +77,14 @@
   margin: 5px 0;
 }
 
-.trash-icon, .view-more {
+.trash-icon,
+.view-more {
   margin-top: 10px;
 }
 
 .view-more {
   border: none;
-  background-color: #009B76;
+  background-color: #009b76;
   color: white;
   padding: 5px 10px;
   border-radius: 5px;
@@ -91,11 +96,13 @@
 }
 
 .button-container .add-unit-button {
-  background-color: #009B76;
+  background-color: #009b76;
   color: white;
   padding: 10px 20px;
   border-radius: 5px;
   border: none;
+  border: 2px solid black;
+  border-radius: 10px;
   cursor: pointer;
 }
 
@@ -104,6 +111,6 @@
     flex-direction: column;
   }
   .unit-card {
-    width: 100%; /* Las tarjetas ocupan todo el ancho disponible */
+    width: 100%;
   }
 }

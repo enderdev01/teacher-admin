@@ -68,13 +68,11 @@ export class ClassesContentComponent implements OnInit {
   
 
   openModal() {
-    if (!this.classId) return; // Comprobación de nulabilidad
     const dialogRef = this.dialog.open(MoreUnitsModalComponent, {
       width: '600px',
-      height: '500px',
       data: {
-        worldId: this.classDetails?.worldId,
-        classId: this.classId
+        worldId:this.classDetails.worldId,
+        classId: this.classDetails.id
       }
     });
   

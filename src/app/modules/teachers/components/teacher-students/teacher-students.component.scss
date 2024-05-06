@@ -102,11 +102,13 @@
     border-radius: 10px;
 
     .action-buttons-container {
+      width: auto !important;
+      height: 53px !important;
       display: flex;
-      width: 100%;
-      justify-content: left;
-      align-items: left;
-      gap: 5px;
+      justify-content: left !important;
+      align-items: left !important;
+      gap: 1px !important;
+      margin-left: -70px;
 
       .action-button {
         display: flex;

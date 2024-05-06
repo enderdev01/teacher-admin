@@ -117,8 +117,13 @@ export class TeacherStudentsComponent implements OnInit {
   }
 
   openProgressStudentModal(student: any): void {
+    console.log('Opening modal for student:', student); // Esto te mostrará qué datos se están pasando al modal
+    if (!student || !student.id) {
+      console.error('No student data or student ID is missing');
+      return;
+    }
     this.dialog.open(ProgressStudentModalComponent, {
-      width: '1200px',
+      width: '1500px',
       data: { studentId: student.id, classId: this.classId },
     });
   }

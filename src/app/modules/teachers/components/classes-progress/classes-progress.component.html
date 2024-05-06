@@ -1,6 +1,5 @@
 <div class="main">
   <div class="top">
-   
     <div class="return">
       <button mat-button class="btnreturn" routerLink="/main/classes">
         Return
@@ -15,19 +14,135 @@
   </div>
 
   <div class="down">
-    <div class="mid">
-      <div class="bar">
-        <h1>Time in App per day</h1>
-        <p></p>
-      </div>
-      <div class="cake">
-        <h1>Time in App</h1>
-        <div class="image-container">
-          <img src="../assets/img/cake.png" alt="Time in App" />
-          <p class="time2">2h 24m</p>
-          <p class="time3">Time in App</p>
-        </div>
-      </div>
+    <div *ngIf="dataSource.data && dataSource.data.length > 0; else noStudents">
+      <table mat-table [dataSource]="dataSource" matSort class="tablemat">
+        <!-- Column Definitions -->
+        <ng-container matColumnDef="name">
+          <th
+          mat-header-cell
+          *matHeaderCellDef
+          [style.background-color]="color"
+          class="text-center"
+          style="border-radius: 10px 0 0 10px"
+          >
+            Name
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="games">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            mat-sort-header
+            class="text-center"
+            [style.background-color]="color"
+          >
+            Games
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.games }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="units">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            mat-sort-header
+            class="text-center"
+            [style.background-color]="color"
+          >
+            Units
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.units }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="timeInSeconds">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            mat-sort-header
+            class="text-center"
+            [style.background-color]="color"
+          >
+            Time in Seconds
+          </th>
+          <td mat-cell *matCellDef="let element">
+            {{ element.timeInSeconds }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="timeInDays">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            mat-sort-header
+            class="text-center"
+            [style.background-color]="color"
+          >
+            Time in Days
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.timeInDays }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="timeInMonths">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            mat-sort-header
+            class="text-center"
+            [style.background-color]="color"
+          >
+            Time in Months
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.timeInMonths }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="currentCoins">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            mat-sort-header
+            class="text-center"
+            [style.background-color]="color"
+          >
+            Current Coins
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.currentCoins }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="totalCoins">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            class="text-center"
+            [style.background-color]="color"
+            style="border-radius: 0 10px 10px 0"
+          >
+            Total Coins
+          </th>
+          <td mat-cell *matCellDef="let element">{{ element.totalCoins }}</td>
+        </ng-container>
+
+        <!-- Row Definitions -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+
+      <!-- Paginator -->
+      <mat-paginator
+        [length]="dataSource.data.length"
+        [pageIndex]="0"
+        [pageSize]="5"
+        [pageSizeOptions]="[5, 10, 20]"
+        showFirstLastButtons
+      ></mat-paginator>
     </div>
+
+    <!-- No Data Template -->
+    <ng-template #noStudents>
+      <div class="no-students">
+        <h2>No students available.</h2>
+      </div>
+    </ng-template>
   </div>
 </div>

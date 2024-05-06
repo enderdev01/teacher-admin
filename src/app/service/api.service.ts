@@ -75,7 +75,7 @@ export class ApiService {
       headers,
     });
   }
-  
+
   public cancelSuscription(data: { userId: string }): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(
@@ -178,6 +178,22 @@ export class ApiService {
   public getClass(data: any): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.urlApi + '/classes/getClass', data, {
+      headers,
+    });
+  }
+  public progressClass(data: { classID: string }): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlApi + '/classes/progressClass', data, {
+      headers,
+    });
+  }
+
+  public progressStudents(data: {
+    classID: string;
+    studentID: string;
+  }): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlApi + '/students/getProgress', data, {
       headers,
     });
   }

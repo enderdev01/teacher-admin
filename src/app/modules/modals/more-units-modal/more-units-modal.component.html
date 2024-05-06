@@ -13,13 +13,11 @@
     </div>
     
     <div class="units-container">
-      <!-- Agrega la clase 'selected' basada en el estado de la propiedad 'selected' -->
-      <div class="unit-card" *ngFor="let unit of unitContent" [class.selected]="unit.selected" (click)="toggleSelection(unit)">
+      <div class="unit-card" *ngFor="let unit of unitContent; let i = index" [class.selected]="unit.selected" (click)="toggleSelection(unit)">
         <div class="unit-details">
           <h1>{{ unit.name }}</h1>
           <p>{{ unit.description }}</p>
         </div>
-        <!-- Opcional: Muestra un indicador de selección -->
         <div *ngIf="unit.selected" class="selected-indicator">Selected</div>
       </div>
     </div>

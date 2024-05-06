@@ -12,9 +12,12 @@
 }
 
 .edit-class-modal-content {
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
+  width: auto;
+  margin: auto;
+  padding: 25px 50px 25px 50px;
+  position: relative;
+  border-radius: 4px;
+  border: 2px solid #65447c !important;
 
   .modal-header {
     display: flex;
@@ -26,7 +29,7 @@
     h2 {
       margin-top: 20px;
       margin-bottom: 0;
-      color: #545fdf;
+      color: #65447c;
       font-size: 30px;
       font-weight: bold;
     }
@@ -38,6 +41,9 @@
     }
   }
 
+  .filter {
+    color: #65447c;
+  }
   .modal-form {
     display: flex;
     flex-direction: column;
@@ -76,7 +82,7 @@
       font-size: 20px;
       color: white;
       width: 180px;
-      background-color: #545fdf;
+      background-color: #65447c;
     }
   }
 }

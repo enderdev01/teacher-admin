@@ -32,6 +32,7 @@ import { DeleteAccountComponent } from './modules/modals/delete-account/delete-a
 import { AddNewStudentClassesComponent } from './modules/modals/add-new-student-classes/add-new-student-classes.component';
 import { CancelSuscriptionComponent } from './modules/modals/cancel-suscription copy/cancel-suscription.component';
 import { MatSortModule } from '@angular/material/sort';
+import { NgxChartsModule } from '@swimlane/ngx-charts';
 
 @NgModule({
   declarations: [
@@ -65,6 +66,7 @@ import { MatSortModule } from '@angular/material/sort';
     MatFormFieldModule,
     MatInputModule,
     BrowserAnimationsModule,
+    NgxChartsModule,
     SharedModule,
     MatTabsModule,
     FormsModule,
