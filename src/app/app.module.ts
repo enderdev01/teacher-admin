@@ -33,6 +33,7 @@ import { AddNewStudentClassesComponent } from './modules/modals/add-new-student-
 import { CancelSuscriptionComponent } from './modules/modals/cancel-suscription copy/cancel-suscription.component';
 import { MatSortModule } from '@angular/material/sort';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
+import { DeleteStudentModalComponent } from './modules/modals/delete-student-modal/delete-student-modal.component';
 
 @NgModule({
   declarations: [
@@ -58,6 +59,7 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
     EditStudentModalComponent,
     ForgotPasswordComponent,
     EditTeacherModalComponent,
+    DeleteStudentModalComponent,
   ],
   imports: [
     BrowserModule,

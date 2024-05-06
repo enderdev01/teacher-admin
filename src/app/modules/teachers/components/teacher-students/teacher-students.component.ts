@@ -13,6 +13,7 @@ import { EditStudentModalComponent } from 'src/app/modules/modals/edit-student-m
 import { ProgressStudentModalComponent } from 'src/app/modules/modals/progress-student-modal/progress-student-modal.component';
 import { ApiService } from 'src/app/service/api.service';
 import { ClassDataService } from './class-data.service';
+import { DeleteStudentModalComponent } from 'src/app/modules/modals/delete-student-modal/delete-student-modal.component';
 
 @Component({
   selector: 'app-teacher-students',
@@ -134,20 +135,19 @@ export class TeacherStudentsComponent implements OnInit {
       return;
     }
 
-    if (confirm('Are you sure you want to delete this student?')) {
-      const payload = {
-        class_id: this.classId,
-        student_id: [studentId], // Asegúrate de que el backend espera un arreglo aquí
-      };
-      this.apiService.deleteStudentsClass(payload).subscribe({
-        next: () => {
-          console.log('Deleted student successfully');
-          this.loadStudents(); // Recargar la lista de estudiantes después de la eliminación
-        },
-        error: (err) =>
-          console.error('There was an error deleting the student', err),
-      });
-    }
+    const dialogRef = this.dialog.open(DeleteStudentModalComponent, {
+      width: '600px',
+      data: { studentId: studentId, classId: this.classId },
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        console.log('The student was deleted successfully.');
+        this.loadStudents(); // Reload the list of students after deletion
+      } else {
+        console.log('Student deletion was cancelled.');
+      }
+    });
   }
 
   openAddExistingStudentModal(): void {
@@ -188,7 +188,7 @@ export class TeacherStudentsComponent implements OnInit {
     this.dialog
       .open(EditStudentModalComponent, {
         data: student,
-        width: '600px'
+        width: '600px',
       })
       .afterClosed()
       .subscribe(() => {

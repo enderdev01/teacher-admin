@@ -4,6 +4,7 @@ import { EditClassModalComponent } from 'src/app/modules/modals/edit-class-modal
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from 'src/app/service/api.service';
 import { HttpParams } from '@angular/common/http';
+import { DeleteClassModalComponent } from 'src/app/modules/modals/delete-class-modal/delete-class-modal.component';
 
 @Component({
   selector: 'app-teacher-classes',
@@ -110,19 +111,20 @@ export class TeacherClassesComponent implements OnInit {
     });
   }
 
-  deleteClass(classId: string) {
-    if (confirm('Are you sure to delete this class?')) {
-      const dataToDelete = { id_class: classId };
-
-      this.apiService.deleteClasses(dataToDelete).subscribe({
-        next: (response) => {
-          console.log('Class deleted successfully', response.message);
-          this.getClasses(this.teacherId);
-        },
-        error: (error) => {
-          console.error('Error deleting class:', error);
-        },
-      });
-    }
+  deleteClass(classId: string): void {
+    const dialogRef = this.dialog.open(DeleteClassModalComponent, {
+      width: '600px',
+      data: { classId: classId }
+    });
+  
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        console.log('The class was deleted successfully.');
+        this.getClasses(this.teacherId);
+      } else {
+        console.log('Class deletion was cancelled.');
+      }
+    });
   }
+  
 }
