@@ -1,6 +1,6 @@
 <h1 class="title">Profile</h1>
 
-<div class="main">
+<div class="main" *ngIf="loaded">
   <div class="content">
     <div class="top">
       <div class="account">
@@ -9,19 +9,21 @@
           <h1 class="mail">Email</h1>
           <div class="custom-input-container">
             <input
+              [(ngModel)]="teacherData.email"
               class="custom-password"
               type="email"
               placeholder="Email"
               class="custom-input"
               name="email"
               autocomplete="off"
-              disabled="true"
+              [disabled]="true"
             />
           </div>
           <h1 class="pass">Password</h1>
           <div class="custom-input-container">
             <input
-              disabled="true"
+              [(ngModel)]="teacherData.password"
+              [disabled]="true"
               id="password"
               type="password"
               placeholder="Password"
@@ -36,12 +38,7 @@
           >
             Change password
           </button>
-          <button
-            class="deletebtn"
-            mat-button
-            (click)="deleteAccount()"
-            disabled="true"
-          >
+          <button class="deletebtn" mat-button (click)="deleteAccount()">
             Delete Account
           </button>
         </div>
@@ -53,10 +50,12 @@
         <h1 class="name">Name</h1>
         <div class="custom-input-container">
           <input
+            style="padding-left: 10px"
+            [(ngModel)]="teacherData.name"
             type="text"
             placeholder="Name"
             class="custom-input"
-            disabled="true"
+            [disabled]="true"
           />
         </div>
       </div>
@@ -65,10 +64,11 @@
         <h1 class="info">Last Name</h1>
         <div class="custom-input-container">
           <input
+            [(ngModel)]="teacherData.lastname"
             type="text"
-            placeholder="Info"
+            placeholder="Last Name"
             class="custom-input"
-            disabled="true"
+            [disabled]="true"
           />
         </div>
       </div>

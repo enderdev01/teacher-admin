@@ -4,13 +4,14 @@
   padding: 50px;
   position: relative;
   border-radius: 4px;
-  border: 2px solid #545FDF; /* Un color de borde claro que no contrastará fuertemente con el fondo blanco */
+  border: 2px solid #65447C; /* Un color de borde claro que no contrastará fuertemente con el fondo blanco */
 }
 
 .email-confirmation-content h2 {
   margin-top: 0;
   font-size: 30px;
-  color: #545FDF;
+  font-weight: bold;
+  color: #65447C;
   margin-bottom: 20px;
   text-align: center;
 }
@@ -26,8 +27,9 @@
   width: 425px;
   border: 2px solid black;
   border-radius: 10px;
+  font-weight: bold;
   cursor: pointer;
-  background-color: #545FDF;
+  background-color: #65447C;
   display: block;
   margin: 0 auto;
   color: white;

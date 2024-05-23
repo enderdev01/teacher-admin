@@ -4,14 +4,6 @@
   </div>
 
   <section class="botones">
-    <button 
-      mat-raised-button 
-      class="macaws" 
-      routerLink="macaws"
-      (click)="obtainContent(1)"
-      >
-      MACAWS
-    </button>
     <button
       mat-raised-button
       class="parrots"
@@ -19,6 +11,14 @@
       (click)="obtainContent(2)"
     >
       PARROTS
+    </button>
+    <button 
+      mat-raised-button 
+      class="macaws" 
+      routerLink="macaws"
+      (click)="obtainContent(1)"
+      >
+      MACAWS
     </button>
   </section>
   <router-outlet></router-outlet>

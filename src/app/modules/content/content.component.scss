@@ -5,15 +5,15 @@
   align-content: center;
   flex-direction: column;
   align-items: flex-start;
-  padding: 50px;
+  margin: 35px 30px 0 30px;
   button {
     width: 525px;
     height: 260px;
     font-size: 3.5rem;
   }
   h1 {
-    color: #65447C; /* Hace el texto de color azul */
-    font-size: 48px;
+    color: #65447c; /* Hace el texto de color azul */
+    font-size: 42px;
     font-weight: bold;
   }
 
@@ -55,18 +55,17 @@
 }
 
 @media (max-width: 768px) {
-
   h1 {
     color: #545fdf; /* Hace el texto de color azul */
     font-size: 28px !important;
     font-weight: bold;
   }
 
-  .macaws{
+  .macaws {
     font-size: 35px !important;
   }
-  
-  .parrots{
+
+  .parrots {
     font-size: 35px !important;
   }
 }

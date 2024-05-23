@@ -10,21 +10,48 @@ import { DeleteAccountComponent } from 'src/app/modules/modals/delete-account/de
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss'],
 })
-export class ProfileComponent {
-  
+export class ProfileComponent implements OnInit {
+  loaded: boolean = false;
+  teacherData: any = {};
+
   constructor(
     public dialog: MatDialog,
+    private apiService: ApiService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
+  ngOnInit() {
+    this.retrieveTeacherData();
+  }
 
-
-
-
-
-
+  retrieveTeacherData() {
+    this.loaded = false;
+    const adminID = sessionStorage.getItem('idTeacher'); // Asegúrate de que el key en sessionStorage es 'idTeacher'
+    console.log('Teacher ID from sessionStorage:', adminID); // Verificar que el ID del administrador se ha recuperado correctamente
+    if (adminID) {
+      this.apiService.getTeacherData({ adminID }).subscribe({
+        next: (response) => {
+          console.log('Response from API:', response); // Mostrar la data recibida en la consola
+          if (response) {
+            this.teacherData = response; // Asignar correctamente los datos del administrador
+            this.loaded = true;
+            this.cdr.markForCheck(); // Asegura que la UI se actualice
+          } else {
+            console.error('Admin not found in the response:', adminID);
+          }
+        },
+        error: (error) => {
+          console.error('Failed to fetch admin data:', error);
+        },
+      });
+    } else {
+      console.error('No admin ID found in sessionStorage');
+    }
+  }
 
   openChangePasswordModal() {
-    this.dialog.open(ChangeTeacherPasswordComponent, { width: '584px' });
+    this.dialog.open(ChangeTeacherPasswordComponent, { width: '600px' });
   }
 
   deleteAccount() {

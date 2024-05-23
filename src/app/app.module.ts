@@ -34,6 +34,7 @@ import { CancelSuscriptionComponent } from './modules/modals/cancel-suscription 
 import { MatSortModule } from '@angular/material/sort';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { DeleteStudentModalComponent } from './modules/modals/delete-student-modal/delete-student-modal.component';
+import { InfoModalComponent } from './modules/modals/info-modal/info-modal.component';
 
 @NgModule({
   declarations: [
@@ -60,6 +61,7 @@ import { DeleteStudentModalComponent } from './modules/modals/delete-student-mod
     ForgotPasswordComponent,
     EditTeacherModalComponent,
     DeleteStudentModalComponent,
+    InfoModalComponent,
   ],
   imports: [
     BrowserModule,

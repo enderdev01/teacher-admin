@@ -45,6 +45,20 @@ export class ApiService {
   }
 
   //POST
+
+  public getTeacherData(data: any): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlAdminApi + '/getData', data, {
+      headers,
+    });
+  }
+
+  public getTeacherById(adminID: string): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.get(`${this.urlAdminApi}/teachers/${adminID}`, {
+      headers,
+    });
+  }
   public studentsAmount(data: {
     teacherID: string;
     planID: string;
@@ -69,12 +83,6 @@ export class ApiService {
   }
 
   //para eliminar teachers
-  public deleteAccount(data: { teacherID: string }): Observable<any> {
-    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlApi + '/teacher/deleteAccount', data, {
-      headers,
-    });
-  }
 
   public cancelSuscription(data: { userId: string }): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
@@ -98,11 +106,23 @@ export class ApiService {
       headers,
     });
   }
-  public changePassword(data: { teacherID: string }): Observable<any> {
+
+  public deleteAccount(data: { teacherID: string }): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-    return this.http.post(this.urlAdminApi + '/changePassword', data, {
+    return this.http.post(this.urlApi + '/teacher/deleteAccount', data, {
       headers,
     });
+  }
+  public deleteAccountAdmin(data: { adminID: string }): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlAdminApi + '/deleteAccount', data, {
+      headers,
+    });
+  }
+
+  public changePassword(data: { user_id: string; new_password: string }): Observable<any> {
+    const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    return this.http.post(this.urlAdminApi + '/changePassword', data, { headers });
   }
 
   public studentProgress(data: any): Observable<any> {

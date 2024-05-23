@@ -4,6 +4,7 @@ import { EmailConfirmationModalComponent } from '../email-confirmation-modal/ema
 import { ApiService } from 'src/app/service/api.service';
 import { catchError, of } from 'rxjs';
 import { ErrorVerifyAccountModalComponent } from '../error-verify-account-modal/error-verify-account-modal.component';
+import { ErrorDuplicateAccountComponent } from '../error-duplicate-account/error-duplicate-account.component';
 
 @Component({
   selector: 'app-sign-up-modal',
@@ -34,7 +35,8 @@ export class SignUpModalComponent implements OnInit {
       .singUp(data)
       .pipe(
         catchError((err) => {
-          this.openErrorVerifyAccountModal();
+          console.log(err.error.detail)
+          this.openErrorVerifyAccountModal(err.error.detail);
           return of(null);
         })
       )
@@ -51,17 +53,17 @@ export class SignUpModalComponent implements OnInit {
 
   onSubmit() {
     if (!this.name || !this.lastName || !this.email || !this.password || !this.confirmPassword || !this.agreeToTerms || !this.agreeToDataTreatment) {
-      alert('Please fill in all required fields and agree to the terms and conditions.');
+      this.openErrorVerifyAccountModal('Please fill in all required fields and agree to the terms and conditions.');
       return;
     }
   
     if (this.password !== this.confirmPassword) {
-      alert('Passwords do not match.');
+      this.openErrorVerifyAccountModal('Passwords do not match.');
       return;
     }
   
     if (!this.validateEmail(this.email)) {
-      alert('Please enter a valid email address.');
+      this.openErrorVerifyAccountModal('Please enter a valid email address.');
       return;
     }
   
@@ -90,8 +92,10 @@ export class SignUpModalComponent implements OnInit {
     dialogRef.afterClosed().subscribe((result) => {});
   }
 
-  openErrorVerifyAccountModal() {
-    const dialogRef = this.dialog.open(ErrorVerifyAccountModalComponent, {
+  openErrorVerifyAccountModal(error:any) {
+    const dialogRef = this.dialog.open(ErrorDuplicateAccountComponent, {
+
+      data: { error: error }
     });
 
     dialogRef.afterClosed().subscribe((result) => {
