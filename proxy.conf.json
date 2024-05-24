@@ -1,0 +1,7 @@
+{
+  "/admin/*": {
+    "target": "http://test-loritosworlddash.us-east-2.elasticbeanstalk.com",
+    "secure": false,
+    "logLevel": "debug"
+  }
+}

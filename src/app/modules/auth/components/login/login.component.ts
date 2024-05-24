@@ -42,20 +42,9 @@ export class LoginComponent implements OnInit {
       .subscribe((loginResponse) => {
         if (loginResponse) {
           console.log('LOGIN', loginResponse.token);
-          sessionStorage.setItem('token', loginResponse.token);
+          sessionStorage.setItem('token', 'loginResponse.token');
           this.apiService
             .ping({}, loginResponse.token)
-            .pipe(
-              first(),
-              catchError((err) => {
-                let errorMessage = 'Ping failed.';
-                if (err.error && err.error.detail) {
-                  errorMessage = err.error.detail;
-                }
-                this.openErrorModal(errorMessage);
-                return of(null);
-              })
-            )
             .subscribe((pingResponse) => {
               if (pingResponse && pingResponse.email_verified) {
                 sessionStorage.setItem('idAdmin', pingResponse.userId);
