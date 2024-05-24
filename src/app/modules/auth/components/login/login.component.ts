@@ -6,7 +6,7 @@ import { ApiService } from 'src/app/service/api.service';
 import { catchError, first, of } from 'rxjs';
 import { ForgotPasswordComponent } from 'src/app/modules/modals/forgot-password/forgot-password.component';
 import { EmailConfirmationModalComponent } from 'src/app/modules/modals/email-confirmation-modal/email-confirmation-modal.component';
-import { ErrorModalComponent } from 'src/app/modules/modals/error-modal/error-modal.component'; // Asegúrate de que la ruta sea correcta
+import { ErrorModalComponent } from 'src/app/modules/modals/error-modal/error-modal.component';
 
 @Component({
   selector: 'app-login',
@@ -33,7 +33,7 @@ export class LoginComponent implements OnInit {
         catchError((err) => {
           let errorMessage = 'Incorrect Credentials.';
           if (err.error && err.error.detail) {
-            errorMessage = err.error.detail; // Usando el detalle de error del servidor si está disponible
+            errorMessage = err.error.detail;
           }
           this.openErrorModal(errorMessage);
           return of(null);
@@ -42,7 +42,7 @@ export class LoginComponent implements OnInit {
       .subscribe((loginResponse) => {
         if (loginResponse) {
           console.log('LOGIN', loginResponse.token);
-          sessionStorage.setItem('token', loginResponse.token); // Save the token from the login response
+          sessionStorage.setItem('token', loginResponse.token);
           this.apiService
             .ping({}, loginResponse.token)
             .pipe(
@@ -58,9 +58,8 @@ export class LoginComponent implements OnInit {
             )
             .subscribe((pingResponse) => {
               if (pingResponse && pingResponse.email_verified) {
-                sessionStorage.setItem('idTeacher', pingResponse.userId);
-                this.router.navigate(['/main/teachers']); // Redirigir después de un login exitoso
-                console.log("login");
+                sessionStorage.setItem('idAdmin', pingResponse.userId);
+                this.router.navigate(['/main/teachers']);
               } else if (pingResponse && !pingResponse.email_verified) {
                 this.openVerifyAccountModal();
               }
@@ -82,39 +81,27 @@ export class LoginComponent implements OnInit {
       panelClass: 'transparent-modal',
     });
 
-    dialogRef.afterClosed().subscribe((result) => {
-      // Manejar después de cerrar el modal si es necesario
-    });
+    dialogRef.afterClosed().subscribe((result) => {});
   }
 
   openErrorModal(message: string) {
     const dialogRef = this.dialog.open(ErrorModalComponent, {
       data: { error: message },
-      width: '600px'
+      width: '600px',
     });
 
-    dialogRef.afterClosed().subscribe((result) => {
-      // Manejar después de cerrar el modal si es necesario
-    });
+    dialogRef.afterClosed().subscribe((result) => {});
   }
 
   openSignUpModal() {
-    const dialogRef = this.dialog.open(SignUpModalComponent, {
-      // configuraciones adicionales aquí
-    });
+    const dialogRef = this.dialog.open(SignUpModalComponent, {});
 
-    dialogRef.afterClosed().subscribe((result) => {
-      // Código para manejar la respuesta del modal
-    });
+    dialogRef.afterClosed().subscribe((result) => {});
   }
 
   openForgotPasswordModal() {
-    const dialogRef = this.dialog.open(ForgotPasswordComponent, {
-      // configuraciones adicionales aquí
-    });
+    const dialogRef = this.dialog.open(ForgotPasswordComponent, {});
 
-    dialogRef.afterClosed().subscribe((result) => {
-      // Código para manejar la respuesta del modal
-    });
+    dialogRef.afterClosed().subscribe((result) => {});
   }
 }

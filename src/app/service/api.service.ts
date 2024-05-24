@@ -239,16 +239,33 @@ export class ApiService {
     });
   }
 
-  public ping(data: any, token: any): Observable<any> {
+  // public ping(data: any, token: any): Observable<any> {
+  //   const headers = new HttpHeaders({
+  //     'Content-Type': 'application/json',
+  //     authorization: token,
+  //   });
+  //   return this.http.post(this.urlAdminApi + '/ping', data, {
+  //     headers,
+  //   });
+  // }
+  public ping(data: any, token: string): Observable<any> {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      authorization: token,
+      Authorization: token,
     });
-    return this.http.post(this.urlAdminApi + '/ping', data, {
-      headers,
-    });
+    return this.http.post(`${this.urlAdminApi}/ping`, data, { headers });
   }
 
+  // public ping(data: any, token: any): Observable<any> {
+  //   const headers = new HttpHeaders({
+  //     'Content-Type': 'application/json',
+  //     authorization: token,
+  //   });
+  //   return this.http.post(this.urlApi + '/auth/ping', data, {
+  //     headers,
+  //   });
+  // }
+  
   public forgotPassword(data: any): Observable<any> {
     const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
     return this.http.post(this.urlAdminApi + '/lost_password', data, {

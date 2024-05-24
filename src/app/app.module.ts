@@ -23,7 +23,7 @@ import { AddExistingStudentModalComponent } from './modules/modals/add-existing-
 import { AddNewStudentModalComponent } from './modules/modals/add-new-student-modal/add-new-student-modal.component';
 import { AddedStudentModalComponent } from './modules/modals/added-student-modal/added-student-modal.component';
 import { EditTeacherModalComponent } from './modules/modals/edit-teacher-modal/edit-teacher-modal.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ForgotPasswordComponent } from './modules/modals/forgot-password/forgot-password.component';
 import { MainModule } from './modules/main/main.module';
@@ -35,6 +35,7 @@ import { MatSortModule } from '@angular/material/sort';
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { DeleteStudentModalComponent } from './modules/modals/delete-student-modal/delete-student-modal.component';
 import { InfoModalComponent } from './modules/modals/info-modal/info-modal.component';
+import { MainInterceptor } from './interceptor/main.interceptor';
 
 @NgModule({
   declarations: [
@@ -77,9 +78,11 @@ import { InfoModalComponent } from './modules/modals/info-modal/info-modal.compo
     HttpClientModule,
     MatDialogModule,
     MainModule,
-    MatSortModule
+    MatSortModule,
   ],
-  providers: [],
-  bootstrap: [AppComponent]
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: MainInterceptor, multi: true },
+  ],
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
