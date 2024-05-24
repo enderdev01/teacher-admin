@@ -251,7 +251,7 @@ export class ApiService {
   public ping(data: any, token: string): Observable<any> {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json',
-      Authorization: token,
+      authorization: token,
     });
     return this.http.post(`${this.urlAdminApi}/ping`, data, { headers });
   }
