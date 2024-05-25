@@ -27,7 +27,7 @@ export class ProfileComponent implements OnInit {
 
   retrieveTeacherData() {
     this.loaded = false;
-    const adminID = sessionStorage.getItem('idTeacher'); // Asegúrate de que el key en sessionStorage es 'idTeacher'
+    const adminID = sessionStorage.getItem('idAdmin'); // Asegúrate de que el key en sessionStorage es 'idTeacher'
     console.log('Teacher ID from sessionStorage:', adminID); // Verificar que el ID del administrador se ha recuperado correctamente
     if (adminID) {
       this.apiService.getTeacherData({ adminID }).subscribe({
