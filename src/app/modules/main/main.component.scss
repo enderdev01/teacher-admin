@@ -35,25 +35,39 @@
         }
       }
       .menu-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start; /* Change from 'flex-start' to 'center' */
+        width: 100%; /* Ensure it takes the full width */
+
         .classes-btn,
         .students-btn,
-        .content-btn {
-          color: rgba(255, 255, 255, 0.700);
-          font-size: 25px;
-          width: 225px;
-          height: 60px;
-          margin-bottom: 10px;
+        .content-btn,
+        .settings-btn {
+          display: flex !important; /* Change from 'flex-direction: column' to 'flex' */
+          align-items: center !important; /* Change from 'align-items: flex-start' to 'align-items: center' */
+          gap: 10px !important; /* Change from 'gap: 10px' to 'gap: 20px' */
+          color: rgba(255, 255, 255, 0.7);
+          font-size: 25px !important;
+          font-weight: bold !important;
+          width: 100% !important; /* Ensure the button takes the full width */
+          height: 80px !important;
+          margin-bottom: 10px !important;
+          padding: 10px !important;
           img {
-            width: 25px;
-            height: 29px;
-            margin-bottom: -7px;
+            width: 29px; /* Specific size for the image */
+            height: 29px; /* Specific size for the image */
+          }
+          p {
+            line-height: 29px; /* Align text vertically with the image */
+            margin: 0; /* Remove default margin to align text with image */
           }
         }
       }
-      .menu-container{
+      .menu-container {
         margin-bottom: 50px;
         .settings-btn {
-          color: rgba(255, 255, 255, 0.700);
+          color: rgba(255, 255, 255, 0.7);
           font-size: 25px;
           width: 225px;
           height: 60px;
@@ -66,7 +80,7 @@
       }
     }
   }
-  .bar-top{
+  .bar-top {
     background-color: white;
     color: #867396;
     background-image: url("../../../assets/img/solecitos.png");
@@ -75,7 +89,7 @@
     background-repeat: no-repeat;
     .mat-toolbar-content-right {
       background-color: transparent;
-      border-bottom: 2px solid #D6CBF5;
+      border-bottom: 2px solid #d6cbf5;
       margin-left: 10px;
       margin-right: 10px;
     }
@@ -86,7 +100,6 @@
   }
 }
 
-
 .mat-toolbar {
   display: flex;
   justify-content: flex-end;
@@ -95,7 +108,6 @@
   height: 120px;
   gap: 20px;
 }
-
 
 .updatebtn {
   display: flex;
@@ -132,4 +144,17 @@
   width: 280px;
   height: 58px;
   margin-right: 40 px;
+}
+
+.active {
+  background-color: #65447C;
+  border-left: 5px solid white;
+}
+
+.active img {
+  filter: invert(-100%);
+}
+
+.active p {
+  color: white;
 }

@@ -6,10 +6,13 @@ import { MaterialModule } from './material/material.module';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatDialogModule } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
+import { SpinnerComponent } from './components/spinner/spinner.component';
 
 
 @NgModule({
-  declarations: [],
+  declarations: [
+    SpinnerComponent
+  ],
   imports: [
     CommonModule,
     SharedRoutingModule,
@@ -19,7 +22,8 @@ import { FormsModule } from '@angular/forms';
   ],
   exports: [
     MaterialModule,
-    FormsModule
+    FormsModule,
+    SpinnerComponent
   ]
 })
 export class SharedModule { }

@@ -10,7 +10,7 @@ import { LogoutModalComponent } from '../modals/logout-modal/logout-modal.compon
   styleUrls: ['./main.component.scss'],
 })
 export class MainComponent {
-  constructor(private router: Router, private dialog: MatDialog) {}
+  constructor(public router: Router, private dialog: MatDialog) {}
 
   navigate(path: string) {
     this.router.navigate([path]);
