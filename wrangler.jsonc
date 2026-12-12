@@ -1,0 +1,8 @@
+{
+  "name": "teacher-admin",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/teacher-admin",
+    "not_found_handling": "single-page-application"
+  }
+}
